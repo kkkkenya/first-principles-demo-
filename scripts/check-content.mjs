@@ -7,7 +7,7 @@ const fail = (m) => errors.push(m)
 const all = JSON.stringify(c) + fs.readFileSync("index.html", "utf8")
 
 // 1. Claims we can't source are gone for good.
-for (const banned of ["64%", "99.3", "$99", "no resit", "No resit", "B and above", "Form 2", "Einstein", "Musk", "Bezos"])
+for (const banned of ["64%", "99.3", "$99", "no resit", "No resit", "B and above", "Form 2", "Einstein", "Musk", "Bezos", "Kahawa", "Ruiru"])
   if (all.includes(banned)) fail(`banned claim/term present: ${banned}`)
 
 // 2. The excuse line is only ever Gregory's own story, never aimed at the reader.
@@ -36,6 +36,10 @@ for (const p of c.programmes.items) for (const pr of p.prices) {
 }
 
 // 6. The hero's first ending is the one everyone without motion sees; it must read as a sentence.
+// A mangled non-breaking-space escape shows up on the page as "00a0". It must never ship.
+if (/00a0/i.test(JSON.stringify(Object.entries(c).filter(([k]) => k !== "tex"))))
+  fail("copy contains a broken escape (00a0)")
+if (!/=\s1\.$/.test(c.hero.proof)) fail("hero.proof must end with the result = 1.")
 if (!c.hero.headlineEnd || !/\.$/.test(c.hero.headlineEnd)) fail("hero.headlineEnd missing or not a full stop")
 for (const v of JSON.stringify(c).match(/==[^=]*==/g) || []) if (v.length < 6) fail(`empty highlight ${v}`)
 
@@ -44,4 +48,4 @@ for (const must of ["under 18", "shared room", "Good Conduct", "24 hours", "M-Pe
   if (!c.safety.items.some((s) => s.includes(must))) fail(`safety block missing: ${must}`)
 
 if (errors.length) { console.error("CONTENT CHECK FAILED\n- " + errors.join("\n- ")); process.exit(1) }
-console.log("content check: ok (7 rules)")
+console.log("content check: ok (8 rules)")

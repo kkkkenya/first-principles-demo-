@@ -3,6 +3,11 @@ import { Magnetic } from "./Fx.jsx"
 import { M } from "./M.jsx"
 import { hero, messages } from "../content.js"
 
+/** Writes "2^3" as 2 with a real superscript, in the surrounding font. */
+function Sup({ text }) {
+  return text.split(/\^(-?\d+)/).map((part, i) => (i % 2 ? <sup key={i}>{part.replace("-", "−")}</sup> : part))
+}
+
 /** A hand-drawn tick that draws itself in. */
 export function Tick({ className = "h-8 w-10", d = "0s", onView = false }) {
   return (
@@ -44,8 +49,11 @@ export function Hero() {
           <span className="ui text-base text-muted">(1.1)</span>
         </div>
         <p className="fade-in mt-4 max-w-[38rem] text-[1.06rem] text-ink/80" style={{ "--d": ".5s" }}>
-          <em>Proof.</em> {hero.proof} <span aria-label="end of proof">∎</span>
+          <em>Proof.</em> <Sup text={hero.proof} /> <span aria-label="end of proof">∎</span>
         </p>
+        <div className="mt-5 space-y-2 lg:hidden">
+          {hero.notes.map((n) => <p key={n} className="note"><Sup text={n} /></p>)}
+        </div>
 
         <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
           <Magnetic>
@@ -58,10 +66,9 @@ export function Hero() {
           <WaLink message={messages.form3} where="hero-form3" className="link font-semibold">{hero.urgency}</WaLink>
         </p>
       </div>
-      <aside className="side mt-10 flex flex-col gap-4 lg:mt-0 lg:gap-10 lg:pt-[19.5rem]" aria-label="Margin notes">
-        <p className="note write max-w-[15rem]" style={{ "--d": "1.1s" }}>{hero.notes[0]}</p>
-        <Tick d="2.1s" className="hidden h-8 w-10 lg:block" />
-        <p className="note write max-w-[15rem]" style={{ "--d": "2.5s" }}>{hero.notes[1]}</p>
+      <aside className="side hidden flex-col gap-12 lg:flex lg:pt-[19.5rem]" aria-label="Margin notes">
+        <p className="note write max-w-[15rem]" style={{ "--d": "1.1s" }}><Sup text={hero.notes[0]} /></p>
+        <p className="note write max-w-[15rem]" style={{ "--d": "2.2s" }}><Sup text={hero.notes[1]} /></p>
       </aside>
     </section>
   )

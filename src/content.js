@@ -19,33 +19,26 @@ export const brand = {
   name: "First Principles",
   email: "gregorykimemiah@gmail.com",
   phoneDisplay: "+254 745 947 704",
-  area: "along Thika Road, from Kahawa Sukari out to Ruiru",
+  area: "anywhere along Thika Road",
 }
 
 export const hero = {
   headlineStart: "Maths, Physics and Chemistry that still make sense when the question",
   headlineEnd: "looks unfamiliar.",
-  proof: "Start from v = u + at and s = ½(u + v)t, then eliminate t. That's the whole method, and it works on questions you've never seen.",
-  notes: ["Don't memorise (1.1). Rebuild it.", "Stop borrowing answers."],
-  sub: "One-to-one tutoring for Form 3–4, and for the STEM pathway in Grades 10–11. In Nairobi and online. Your child learns to rebuild a method from what's true, so a new kind of question stops being a crisis.",
+  proof: "Going down from 2^3 = 8 to 2^2 = 4 to 2^1 = 2, each step divides by 2. One more step gives 2^0 = 2 ÷ 2 = 1.",
+  notes: ["Most students memorise this rule. Few can say why it's true.", "Keep going and 2^-1 = ½ falls out too. No new rule needed."],
+  sub: "One-to-one tutoring for Form 3–4, and for the STEM pathway in Grades 10–11. In person along Thika Road, or online. Your child learns why each method works, so an unfamiliar question doesn't throw them.",
   cta: "Book a free 30-minute diagnostic",
   ctaNote: "On WhatsApp. Online, no commitment.",
   credential: "Taught by Gregory, a KU Mechanical Engineering student with an A at KCSE in every subject he teaches.",
-  urgency: "Form 3 now? The 2027 KCSE is the last one under 8-4-4. This is the year that counts.",
+  urgency: "Form 3 now? Your child sits the 2027 KCSE, the last one under 8-4-4.",
 }
 
 // Every equation on the page, in TeX. scripts/build-math.mjs typesets them at build time,
 // so the browser gets finished HTML and never downloads a maths library.
 export const tex = {
-  hero: String.raw`v^2 = u^2 + 2as`,
-  energy: String.raw`E_{\text{top}} = E_{\text{bottom}}`,
+  hero: String.raw`2^0 = 1`,
   solve: String.raw`mgh = \tfrac{1}{2}mv^2 \;\Longrightarrow\; v = \sqrt{2gh} = \sqrt{36} = 6\ \text{m/s}`,
-  motion: String.raw`v = u + at`,
-  mole: String.raw`n = \dfrac{m}{M}`,
-  gradient: String.raw`m = \dfrac{\Delta y}{\Delta x}`,
-  conserve: String.raw`E_k + E_p = \text{constant}`,
-  logs: String.raw`\log ab = \log a + \log b`,
-  ohm: String.raw`V = IR`,
 }
 
 export const twoWays = {
@@ -73,9 +66,7 @@ export const method = {
     },
     {
       title: "Strip it to what's true",
-      body: "Name the one fact the whole answer rests on.",
-      work: "One fact. Everything else follows from it.",
-      tex: "energy",
+      body: "Name the one fact the whole answer rests on: energy is conserved.",
     },
     {
       title: "Rebuild the method",
@@ -85,8 +76,7 @@ export const method = {
     },
     {
       title: "Teach it back",
-      body: "Your child explains the answer to me in their own words. If they can, they own it. If they stall, we know exactly where to go next.",
-      work: "“It's energy because nothing takes energy away…”",
+      body: "Your child explains the answer back in their own words. Where they stall shows what to work on next.",
     },
   ],
 }
@@ -109,12 +99,12 @@ export const deriveDrill = {
   derive: {
     name: "Rebuilt once, properly",
     items: [
-      { name: "Equations of motion", tex: "motion" },
-      { name: "The mole and reacting masses", tex: "mole" },
-      { name: "Gradient as a rate of change", tex: "gradient" },
-      { name: "Conservation of energy", tex: "conserve" },
-      { name: "Laws of indices and logarithms", tex: "logs" },
-      { name: "Current, voltage and resistance", tex: "ohm" },
+      "Equations of motion",
+      "The mole and reacting masses",
+      "Gradient as a rate of change",
+      "Conservation of energy",
+      "Laws of indices and logarithms",
+      "Current, voltage and resistance",
     ],
   },
   drill: {
@@ -127,7 +117,6 @@ export const deriveDrill = {
       "A full paper under the clock every few weeks",
     ],
   },
-  close: "==Deep where it matters, fast everywhere else.== That's how marks keep up while understanding grows.",
 }
 
 export const programmes = {
@@ -230,7 +219,7 @@ export const faqs = [
   },
   {
     q: "Where do in-person sessions happen?",
-    a: `At your home along Thika Road, from Kahawa Sukari out to Ruiru, in a shared room with an adult at home. Online sessions work anywhere in Kenya.`,
+    a: "At your home, anywhere along Thika Road, in a shared room with an adult at home. Online sessions work anywhere in Kenya.",
   },
   {
     q: "What does the monthly plan include?",

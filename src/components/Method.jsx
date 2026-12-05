@@ -67,11 +67,11 @@ export function Method() {
               {s.tex && (
                 <div className="mt-4 flex items-baseline justify-between gap-6 overflow-x-auto">
                   <M k={s.tex} />
-                  <span className="ui text-sm text-muted">(3.{i})</span>
+                  <span className="ui text-sm text-muted">(3.1)</span>
                 </div>
               )}
             </div>
-            <p className="side note mt-4 lg:mt-1.5 lg:max-w-[17rem]">{s.work}</p>
+            {s.work && <p className="side note mt-4 lg:mt-1.5 lg:max-w-[17rem]">{s.work}</p>}
           </li>
         ))}
       </ol>
@@ -143,12 +143,7 @@ export function DeriveDrill() {
         <div>
           <h3>{deriveDrill.derive.name}</h3>
           <ul className="mt-4 divide-y divide-rule border-y border-rule">
-            {deriveDrill.derive.items.map((it) => (
-              <li key={it.name} className="flex items-baseline justify-between gap-4 py-3">
-                <span>{it.name}</span>
-                <M k={it.tex} className="shrink-0 text-ink/80" />
-              </li>
-            ))}
+            {deriveDrill.derive.items.map((it) => <li key={it} className="py-3">{it}</li>)}
           </ul>
         </div>
         <div>
@@ -163,7 +158,6 @@ export function DeriveDrill() {
           </ul>
         </div>
       </div>
-      <p className="main mt-12 text-[1.3rem] leading-snug"><Marked text={deriveDrill.close} /></p>
     </section>
   )
 }
