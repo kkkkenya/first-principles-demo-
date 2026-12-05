@@ -3,6 +3,7 @@ import { desktopMotion, loadScrollTrigger } from "../lib/motion.js"
 import { twoWays, method, ladder, deriveDrill } from "../content.js"
 import { Marked } from "./Marked.jsx"
 import { M } from "./M.jsx"
+import { RampFigure, ParticlesFigure } from "./Figures.jsx"
 
 /** A red-pen line through a phrase, drawn as it scrolls into view. */
 function Strike() {
@@ -55,6 +56,7 @@ export function Method() {
             <p className="ui text-sm font-bold">Example 3.1</p>
             <p className="mt-1 text-[1.2rem] italic leading-snug">{method.question}</p>
           </div>
+          <RampFigure className="mt-8 max-w-[30rem]" />
         </div>
       </div>
       <ol className="mt-6">
@@ -126,6 +128,7 @@ export function Ladder() {
             <p className="mt-1 text-[1.2rem] leading-snug"><Marked text={ladder.bedrock} /></p>
           </div>
         </div>
+        <ParticlesFigure className="side mt-10 max-w-[20rem] lg:mt-24" />
       </div>
     </section>
   )

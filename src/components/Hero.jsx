@@ -1,6 +1,7 @@
 import { WaLink } from "./WaLink.jsx"
 import { Magnetic } from "./Fx.jsx"
 import { M } from "./M.jsx"
+import { PowersFigure } from "./Figures.jsx"
 import { hero, messages } from "../content.js"
 
 /** Writes "2^3" as 2 with a real superscript, in the surrounding font. */
@@ -51,6 +52,7 @@ export function Hero() {
         <p className="fade-in mt-4 max-w-[38rem] text-[1.06rem] text-ink/80" style={{ "--d": ".5s" }}>
           <em>Proof.</em> <Sup text={hero.proof} /> <span aria-label="end of proof">∎</span>
         </p>
+        <PowersFigure className="mt-6 max-w-[20rem] lg:hidden" />
         <div className="mt-5 space-y-2 lg:hidden">
           {hero.notes.map((n) => <p key={n} className="note"><Sup text={n} /></p>)}
         </div>
@@ -66,7 +68,8 @@ export function Hero() {
           <WaLink message={messages.form3} where="hero-form3" className="link font-semibold">{hero.urgency}</WaLink>
         </p>
       </div>
-      <aside className="side hidden flex-col gap-12 lg:flex lg:pt-[19.5rem]" aria-label="Margin notes">
+      <aside className="side hidden flex-col gap-10 lg:flex lg:pt-2" aria-label="Figure and margin notes">
+        <PowersFigure className="max-w-[19rem]" />
         <p className="note write max-w-[15rem]" style={{ "--d": "1.1s" }}><Sup text={hero.notes[0]} /></p>
         <p className="note write max-w-[15rem]" style={{ "--d": "2.2s" }}><Sup text={hero.notes[1]} /></p>
       </aside>

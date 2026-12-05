@@ -56,6 +56,16 @@ async function open(name, opts) {
   if (finalColor !== "rgb(27, 27, 27)") fail(`desktop: final heading colour ${finalColor} (should be ink)`)
   for (const id of ["method", "programmes", "about", "exercises"])
     if (!(await page.$(`#${id}`))) fail(`desktop: nav target #${id} missing`)
+  // Three textbook figures (Maths, Physics, Chemistry) must be visible, each with its caption.
+  const figs = await page.$$eval("figure svg[role=img]", (els) =>
+    els.filter((e) => e.getBoundingClientRect().width > 150).map((e) => e.closest("figure").querySelector("figcaption b")?.textContent)
+  )
+  for (const f of ["Figure 1.1", "Figure 3.1", "Figure 4.1"]) if (!figs.includes(f)) fail(`desktop: ${f} not visible`)
+  if (shots) {
+    let n = 0
+    for (const el of await page.$$("figure:has(svg[role=img])"))
+      if ((await el.boundingBox())?.width > 150) await el.screenshot({ path: path.join(shots, `figure-${++n}.png`) })
+  }
   const rows = await page.$$eval("table.tbl tbody tr", (r) => r.length)
   if (rows !== 3) fail(`desktop: programme table has ${rows} rows`)
 
@@ -117,6 +127,8 @@ async function open(name, opts) {
       })
       .map((e) => `${e.tagName.toLowerCase()}.${String(e.className).split(" ")[0]}`)
   )
+  const phoneFigs = await page.$$eval("figure svg[role=img]", (els) => els.filter((e) => e.getBoundingClientRect().width > 150).length)
+  if (phoneFigs !== 3) fail(`phone: ${phoneFigs} figures visible (expected 3)`)
   if (clipped.length) fail(`phone: cut off at the right edge: ${[...new Set(clipped)].slice(0, 6).join(", ")}`)
   for (const lib of ["ScrollTrigger", "lenis", "gsap-", "Magnet"])
     if (requests.some((r) => r.includes(lib))) fail(`phone: downloaded ${lib}, which is desktop-only`)
