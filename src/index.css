@@ -1,165 +1,124 @@
 @import "tailwindcss";
+@import "katex/dist/katex.min.css";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
-  --font-grotesk: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
-  --font-serif: "Fraunces", ui-serif, Georgia, serif;
+  --color-paper: #ffffff;
+  --color-ink: #1b1b1b;
+  --color-muted: #5d5d5d;
+  --color-rule: #e3e1dc;
+  --color-pen: #b3261e;
+  --color-tick: #1d7a46;
+  --color-graph: #e4e8ef;
+  --color-biro: #1d3f94;
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-hand: "Kalam", "Comic Sans MS", cursive;
 }
 
-html {
-  scroll-behavior: smooth;
-  overflow-x: clip;
+@layer base {
+  html { background: var(--color-paper); }
+  body {
+    color: var(--color-ink);
+    font-family: var(--font-serif);
+    font-size: 1.1875rem;
+    line-height: 1.62;
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3 { font-family: var(--font-serif); font-weight: 500; text-wrap: balance; letter-spacing: -0.015em; }
+  h2 { font-size: clamp(2rem, 3.6vw, 2.85rem); line-height: 1.08; }
+  h3 { font-size: 1.35rem; line-height: 1.25; font-weight: 600; letter-spacing: 0; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 2px solid var(--color-pen); outline-offset: 3px; border-radius: 2px; }
+  dialog::backdrop { background: rgb(27 27 27 / .4); }
+  .katex { font-size: 1.12em; }
 }
 
-body {
-  margin: 0;
-  background: #0a0a0f;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: clip;
+@layer components {
+  /* The page is one textbook chapter: a section number in the gutter, the text column, and a
+     wide outer margin for red-pen notes and equation numbers. One column on phones. */
+  .chapter {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0 2.5rem;
+    max-width: 78rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 1024px) {
+    .chapter { grid-template-columns: 4.5rem minmax(0, 44rem) minmax(0, 1fr); padding-inline: 2.5rem; }
+    .chapter > .main { grid-column: 2; }
+    .chapter > .wide { grid-column: 2 / 4; }
+    .chapter > .side { grid-column: 3; }
+    .chapter > .num { grid-column: 1; }
+  }
+  .num { font-family: var(--font-sans); font-weight: 700; color: var(--color-pen); font-size: 1.05rem; padding-top: .55rem; }
+
+  .ui { font-family: var(--font-sans); }
+  .hand { font-family: var(--font-hand); color: var(--color-pen); line-height: 1.2; }
+  .note { font-family: var(--font-hand); color: var(--color-pen); font-size: 1.3rem; line-height: 1.2; transform: rotate(-1.5deg); }
+  .caption { font-family: var(--font-sans); font-size: .9rem; color: var(--color-muted); }
+  .caption b { color: var(--color-ink); }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: .6rem;
+    font-family: var(--font-sans); font-weight: 700; font-size: 1rem;
+    background: var(--color-ink); color: #fff;
+    padding: 1rem 1.35rem; border-radius: 4px;
+    transition: background-color .2s ease, transform .2s ease;
+  }
+  .btn:hover { background: #000; }
+  .btn:active { transform: translateY(1px); }
+  .link { font-family: var(--font-sans); font-weight: 700; color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-pen); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  .link:hover { color: var(--color-pen); }
+
+  /* Graph paper, only for things written by hand (the sample diagnostic note). */
+  .graph {
+    background-color: #fff;
+    background-image: linear-gradient(var(--color-graph) 1px, transparent 1px), linear-gradient(90deg, var(--color-graph) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  /* A boxed textbook element: Example, Definition. */
+  .boxed { border-left: 3px solid var(--color-ink); padding: .2rem 0 .2rem 1.4rem; }
+
+  /* Red-pen underline under a phrase marked ==like this== in content.js. */
+  mark.hl {
+    background-color: transparent; color: inherit;
+    background-image: linear-gradient(var(--color-pen), var(--color-pen));
+    background-repeat: no-repeat; background-size: 100% 2px; background-position: 0 96%;
+    box-decoration-break: clone; -webkit-box-decoration-break: clone;
+  }
+
+  /* Textbook table. */
+  .tbl { width: 100%; border-collapse: collapse; font-family: var(--font-sans); font-size: 1rem; }
+  .tbl th { text-align: left; font-weight: 700; padding: .7rem 1rem .7rem 0; border-bottom: 2px solid var(--color-ink); vertical-align: bottom; }
+  .tbl td { padding: 1rem 1rem 1rem 0; border-bottom: 1px solid var(--color-rule); vertical-align: top; }
+  .tbl tr:last-child td { border-bottom: 2px solid var(--color-ink); }
+  .price { white-space: nowrap; font-weight: 700; }
+
+  details summary { cursor: pointer; list-style: none; }
+  details summary::-webkit-details-marker { display: none; }
 }
 
-/* ---------- Animated flowing gradient background ---------- */
+/* Motion: red-pen notes write themselves in, the tick and strike-throughs draw, the red
+   underlines swipe as they scroll into view. All of it is CSS, so phones pay nothing. */
+@media (prefers-reduced-motion: no-preference) {
+  .write { animation: write .9s steps(18, end) both; animation-delay: var(--d, 0s); }
+  .draw { stroke-dasharray: 1; animation: draw .5s ease-out both; animation-delay: var(--d, 0s); }
+  .fade-in { animation: fade .6s ease-out both; animation-delay: var(--d, 0s); }
+  @supports (animation-timeline: view()) {
+    mark.hl { background-size: 0% 2px; animation: underline linear both; animation-timeline: view(); animation-range: entry 50% cover 35%; }
+    .draw-on-view { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw-on linear both; animation-timeline: view(); animation-range: entry 60% cover 40%; }
+  }
+}
+@keyframes write { from { clip-path: inset(-.5em 100% -.5em -.5em); } to { clip-path: inset(-.5em -1em -.5em -.5em); } }
+@keyframes draw { from { stroke-dashoffset: 1; opacity: 0; } 1% { opacity: 1; } to { stroke-dashoffset: 0; } }
+@keyframes draw-on { to { stroke-dashoffset: 0; } }
+@keyframes fade { from { opacity: 0; transform: translateY(6px); } }
+@keyframes underline { to { background-size: 100% 2px; } }
 
-@keyframes blob-drift-1 {
-  0%, 100% { transform: translate(-12%, -8%) scale(1) rotate(0deg); }
-  33%      { transform: translate(14%, 10%) scale(1.25) rotate(40deg); }
-  66%      { transform: translate(-6%, 18%) scale(0.9) rotate(-25deg); }
-}
-@keyframes blob-drift-2 {
-  0%, 100% { transform: translate(10%, 12%) scale(1.15) rotate(0deg); }
-  40%      { transform: translate(-14%, -6%) scale(0.85) rotate(-50deg); }
-  75%      { transform: translate(6%, -16%) scale(1.3) rotate(30deg); }
-}
-@keyframes blob-drift-3 {
-  0%, 100% { transform: translate(0%, 0%) scale(1); }
-  50%      { transform: translate(-18%, -14%) scale(1.4); }
-}
-@keyframes blob-drift-4 {
-  0%, 100% { transform: translate(-8%, 10%) scale(1.1) rotate(0deg); }
-  50%      { transform: translate(16%, -12%) scale(0.8) rotate(60deg); }
-}
-@keyframes hue-shift {
-  0%, 100% { filter: hue-rotate(0deg) saturate(1); }
-  50%      { filter: hue-rotate(28deg) saturate(1.25); }
-}
-
-.gradient-scene {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  background: #16060e;
-}
-
-.gradient-scene .blob {
-  position: absolute;
-  border-radius: 9999px;
-  will-change: transform;
-  mix-blend-mode: screen;
-}
-
-.gradient-scene .b1 {
-  width: 90vmax; height: 90vmax;
-  left: -20vmax; top: -30vmax;
-  background: radial-gradient(circle at 35% 35%, rgba(255, 46, 82, 0.95), rgba(255, 46, 82, 0) 62%);
-  animation: blob-drift-1 26s ease-in-out infinite;
-}
-.gradient-scene .b2 {
-  width: 80vmax; height: 80vmax;
-  right: -25vmax; top: -10vmax;
-  background: radial-gradient(circle at 60% 40%, rgba(147, 51, 234, 0.9), rgba(147, 51, 234, 0) 60%);
-  animation: blob-drift-2 32s ease-in-out infinite;
-}
-.gradient-scene .b3 {
-  width: 75vmax; height: 75vmax;
-  left: -15vmax; bottom: -35vmax;
-  background: radial-gradient(circle at 50% 50%, rgba(59, 60, 245, 0.85), rgba(59, 60, 245, 0) 62%);
-  animation: blob-drift-3 38s ease-in-out infinite;
-}
-.gradient-scene .b4 {
-  width: 55vmax; height: 55vmax;
-  right: -10vmax; bottom: -20vmax;
-  background: radial-gradient(circle at 45% 45%, rgba(236, 72, 153, 0.75), rgba(236, 72, 153, 0) 60%);
-  animation: blob-drift-4 22s ease-in-out infinite;
-}
-
-.gradient-scene .veil {
-  position: absolute;
-  inset: 0;
-  backdrop-filter: blur(70px) saturate(1.15);
-  -webkit-backdrop-filter: blur(70px) saturate(1.15);
-  animation: hue-shift 18s ease-in-out infinite;
-}
-
-.gradient-scene .grain {
-  position: absolute;
-  inset: 0;
-  opacity: 0.16;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 180px 180px;
-}
-
-/* Light-theme gradient scene (for the Swiss light variant) */
-.gradient-scene.light {
-  background: #f4f2ee;
-  mix-blend-mode: normal;
-}
-.gradient-scene.light .blob {
-  mix-blend-mode: multiply;
-  opacity: 0.35;
-}
-.gradient-scene.light .b1 {
-  background: radial-gradient(circle at 35% 35%, rgba(255, 107, 107, 0.9), rgba(255, 107, 107, 0) 62%);
-}
-.gradient-scene.light .b2 {
-  background: radial-gradient(circle at 60% 40%, rgba(168, 85, 247, 0.9), rgba(168, 85, 247, 0) 60%);
-}
-.gradient-scene.light .b3 {
-  background: radial-gradient(circle at 50% 50%, rgba(96, 165, 250, 0.9), rgba(96, 165, 250, 0) 62%);
-}
-.gradient-scene.light .b4 {
-  background: radial-gradient(circle at 45% 45%, rgba(251, 146, 60, 0.85), rgba(251, 146, 60, 0) 60%);
-}
-.gradient-scene.light .veil {
-  backdrop-filter: blur(80px) saturate(1.1);
-  animation: none;
-}
-.gradient-scene.light .grain {
-  opacity: 0.08;
-}
-
-/* ---------- Shared niceties ---------- */
-
-@keyframes fade-up {
-  from { opacity: 0; transform: translateY(24px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-.fade-up {
-  animation: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes pulse-dot {
-  0%, 100% { opacity: 1; }
-  50%      { opacity: 0.25; }
-}
-.pulse-dot {
-  animation: pulse-dot 2.2s ease-in-out infinite;
-}
-
-@keyframes glow-gold {
-  0%, 100% { box-shadow: 0 0 0 1px rgba(212, 160, 23, 0.55), 0 0 22px rgba(212, 160, 23, 0.3); }
-  50%      { box-shadow: 0 0 0 2px rgba(212, 160, 23, 0.95), 0 0 46px rgba(212, 160, 23, 0.55); }
-}
-.glow-gold {
-  animation: glow-gold 2.6s ease-in-out infinite;
-}
 @media (prefers-reduced-motion: reduce) {
-  .glow-gold { animation: none; box-shadow: 0 0 0 2px rgba(212, 160, 23, 0.8); }
-}
-
-::selection {
-  background: rgba(255, 46, 82, 0.85);
-  color: white;
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
