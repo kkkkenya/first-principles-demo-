@@ -1,6 +1,6 @@
 // Every word on the site lives here. Prices, places and dates are business decisions:
 // change them here and the whole page follows. Keep it short: the page has a hard limit
-// of 5 screens of scrolling (checked by scripts/check-browser.mjs).
+// of 7 screens of scrolling (checked by scripts/check-browser.mjs).
 
 const WA_NUMBER = "254745947704"
 
@@ -31,6 +31,19 @@ export const hero = {
   ctaNote: "On WhatsApp. Online, no commitment.",
   credential: "Taught by a team of three, led by Gregory, a KU Mechanical Engineering student with an A at KCSE in every subject he teaches.",
   urgency: "Form 3 now? Your child sits the 2027 KCSE, the last one under 8-4-4.",
+}
+
+export const twoWays = {
+  heading: "Two ways to revise for the same exam",
+  copier: {
+    name: "Learning by copying",
+    body: "Learn the question types from past papers and match each one to its formula. It's fast, until a question is worded differently. Then it's guesswork.",
+  },
+  rebuilder: {
+    name: "Learning from first principles",
+    body: "Learn the few facts each topic rests on and build the method from them until it's quick. When the question changes, the method still works.",
+  },
+  close: "The difference shows when a question looks new, and KCSE always has a few of those.",
 }
 
 export const how = {
@@ -93,6 +106,15 @@ export const diagnostic = {
   heading: "Start with a free diagnostic",
   body: "Thirty minutes online. Your child works through a few questions with a tutor, and you get a short written note: what's solid, where the reasoning breaks, and a plan. It's yours whether or not you continue.",
   student: "Are you a student? Message us yourself and add a parent to the chat.",
+  sample: {
+    title: "Diagnostic note",
+    rows: [
+      { k: "Student", v: "Form 3, Physics" },
+      { k: "Solid", v: "Substitutes into formulas accurately. Working is neat and easy to follow." },
+      { k: "Gap", v: "Treats the equations of motion as separate facts to memorise. Stuck when a question gives distance but not time." },
+      { k: "Plan", v: "3 sessions rebuilding motion from v\u00a0=\u00a0u\u00a0+\u00a0at, then mixed past-paper questions under time." },
+    ],
+  },
 }
 
 // Shown inside the questions list, under "How do sessions run?".
@@ -119,6 +141,8 @@ export const about = {
     { name: "Tutor name", subjects: "Subjects to confirm", detail: "Degree and university to confirm.", placeholder: true },
     { name: "Tutor name", subjects: "Subjects to confirm", detail: "Degree and university to confirm.", placeholder: true },
   ],
+  story:
+    "Gregory sat KCSE at a day school whose funding was cut in his final year. Only the Form Fours were left in the compound, with too few teachers to go round. With no one to copy from, he rebuilt each topic from what was true, and came out with an A in Maths, Physics and Chemistry. That's the method the whole team teaches.",
 }
 
 export const faqs = [

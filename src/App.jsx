@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import { desktopMotion, startSmoothScroll } from "./lib/motion.js"
 import { Header, Hero } from "./components/Hero.jsx"
-import { How } from "./components/Method.jsx"
+import { TwoWays, How } from "./components/Method.jsx"
 import { Programmes, About, Questions, Diagnostic, Footer, PrivacyDialog, MobileBar } from "./components/Offer.jsx"
 
 /** Smooth scroll on desktop with a mouse or trackpad. Phones keep native touch scrolling. */
@@ -27,6 +27,7 @@ export default function App() {
       <Header />
       <main>
         <Hero />
+        <TwoWays />
         <How />
         <Programmes />
         <About />

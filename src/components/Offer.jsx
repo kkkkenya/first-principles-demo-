@@ -72,6 +72,7 @@ export function About() {
           </li>
         ))}
       </ul>
+      <p className="wide mt-8 max-w-[44rem] text-ink/85">{about.story}</p>
     </section>
   )
 }
@@ -114,13 +115,27 @@ export function Questions() {
 export function Diagnostic() {
   return (
     <section className="chapter pb-16 pt-8 lg:pb-20" aria-labelledby="final-h">
-      <div className="wide boxed !border-l-pen">
-        <h2 id="final-h">{diagnostic.heading}</h2>
-        <p className="mt-3 max-w-[40rem] text-ink/85">{diagnostic.body}</p>
-        <WaLink message={messages.diagnostic} where="final" className="btn mt-6">Book the free diagnostic</WaLink>
-        <p className="mt-5">
-          <WaLink message={messages.student} where="final-student" className="link ui text-[0.95rem] font-medium">{diagnostic.student}</WaLink>
-        </p>
+      <div className="wide grid items-start gap-10 lg:grid-cols-[1fr_minmax(0,24rem)]">
+        <div className="boxed !border-l-pen">
+          <h2 id="final-h">{diagnostic.heading}</h2>
+          <p className="mt-3 max-w-[40rem] text-ink/85">{diagnostic.body}</p>
+          <WaLink message={messages.diagnostic} where="final" className="btn mt-6">Book the free diagnostic</WaLink>
+          <p className="mt-5">
+            <WaLink message={messages.student} where="final-student" className="link ui text-[0.95rem] font-medium">{diagnostic.student}</WaLink>
+          </p>
+        </div>
+        <div className="graph relative rotate-[0.6deg] rounded-[3px] border border-graph p-5 shadow-[0_14px_30px_-18px_rgb(0_0_0/0.35)]" aria-label="Sample diagnostic note">
+          <p className="ui absolute right-4 top-3 rotate-[5deg] rounded-sm border-2 border-pen px-2 text-xs font-bold text-pen">Sample</p>
+          <p className="ui font-bold">{diagnostic.sample.title}</p>
+          <dl className="mt-3 space-y-2">
+            {diagnostic.sample.rows.map((r) => (
+              <div key={r.k} className="grid grid-cols-[4.5rem_1fr] gap-3">
+                <dt className="ui pt-0.5 text-sm font-semibold text-muted">{r.k}</dt>
+                <dd className="font-hand text-[1.05rem] leading-snug text-biro">{r.v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </div>
     </section>
   )

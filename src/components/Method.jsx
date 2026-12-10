@@ -1,4 +1,23 @@
-import { how } from "../content.js"
+import { how, twoWays } from "../content.js"
+
+export function TwoWays() {
+  return (
+    <section className="chapter py-9 sm:py-12 lg:py-16" aria-labelledby="two-h">
+      <h2 id="two-h" className="wide max-w-[36rem]">{twoWays.heading}</h2>
+      <div className="wide mt-8 grid gap-8 md:grid-cols-2 md:gap-12">
+        <div className="border-t border-rule pt-4">
+          <h3 className="!text-[1.2rem] text-muted line-through decoration-pen decoration-2">{twoWays.copier.name}</h3>
+          <p className="mt-2 text-ink/75">{twoWays.copier.body}</p>
+        </div>
+        <div className="border-t-2 border-ink pt-4">
+          <h3 className="!text-[1.2rem]">{twoWays.rebuilder.name}</h3>
+          <p className="mt-2 text-ink/85">{twoWays.rebuilder.body}</p>
+        </div>
+      </div>
+      <p className="wide mt-8 max-w-[40rem] text-[1.2rem] leading-snug">{twoWays.close}</p>
+    </section>
+  )
+}
 
 export function How() {
   return (

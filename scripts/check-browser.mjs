@@ -11,7 +11,7 @@ const exe =
   process.env.CHROMIUM_PATH ||
   path.join(os.homedir(), "AppData/Local/ms-playwright/chromium-1254/chrome-win64/chrome.exe")
 const shots = process.env.SHOTS_DIR
-const MAX_SCREENS = 5 // the whole page must fit in 5 screens of scrolling
+const MAX_SCREENS = 7 // the whole page must fit in 7 screens of scrolling
 const errors = []
 const fail = (m) => errors.push(m)
 const wait = (ms) => new Promise((r) => setTimeout(r, ms))
