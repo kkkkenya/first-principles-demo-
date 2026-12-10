@@ -105,7 +105,7 @@ function EnergyBars({ x, base, ep, ek, label }) {
   )
 }
 
-/** Figure 3.1: the trolley on the ramp, with energy moving from potential to kinetic. */
+/** Figure 4.1: the trolley on the ramp, with energy moving from potential to kinetic. */
 export function RampFigure({ className = "" }) {
   const g = 140 // ground line
   const angle = (Math.atan2(100, 220) * 180) / Math.PI
@@ -130,7 +130,7 @@ export function RampFigure({ className = "" }) {
         <EnergyBars x={300} base={98} ep={0} ek={1} label="bottom" />
         </g>
       </svg>
-      <figcaption className="caption mt-2"><b>Figure 3.1</b> No friction, so all the energy at the top arrives at the bottom. Mass appears on both sides and cancels.</figcaption>
+      <figcaption className="caption mt-2"><b>Figure 4.1</b> No friction, so all the energy at the top arrives at the bottom. Mass appears on both sides and cancels.</figcaption>
     </figure>
   )
 }
@@ -165,7 +165,7 @@ function Beaker({ x, title, temp, speed, dissolved, marker }) {
   )
 }
 
-/** Figure 4.1: sugar in cold and hot tea. Same particles, different speeds. */
+/** Figure 5.1: sugar in cold and hot tea. Same particles, different speeds. */
 export function ParticlesFigure({ className = "" }) {
   const id = useId().replace(/:/g, "") + "s"
   return (
@@ -179,7 +179,7 @@ export function ParticlesFigure({ className = "" }) {
         <Beaker x={0} title="Cold tea" temp="20 °C" speed={8} dissolved={1} marker={id} />
         <Beaker x={156} title="Hot tea" temp="80 °C" speed={18} dissolved={6} marker={id} />
       </svg>
-      <figcaption className="caption mt-2"><b>Figure 4.1</b> Same sugar, same tea. Hotter particles move faster, so they hit the crystal harder and more often.</figcaption>
+      <figcaption className="caption mt-2"><b>Figure 5.1</b> Same sugar, same tea. Hotter particles move faster, so they hit the crystal harder and more often.</figcaption>
     </figure>
   )
 }

@@ -60,7 +60,7 @@ async function open(name, opts) {
   const figs = await page.$$eval("figure svg[role=img]", (els) =>
     els.filter((e) => e.getBoundingClientRect().width > 150).map((e) => e.closest("figure").querySelector("figcaption b")?.textContent)
   )
-  for (const f of ["Figure 1.1", "Figure 3.1", "Figure 4.1"]) if (!figs.includes(f)) fail(`desktop: ${f} not visible`)
+  for (const f of ["Figure 1.1", "Figure 3.1", "Figure 4.1", "Figure 5.1"]) if (!figs.includes(f)) fail(`desktop: ${f} not visible`)
   if (shots) {
     let n = 0
     for (const el of await page.$$("figure:has(svg[role=img])"))
@@ -128,7 +128,7 @@ async function open(name, opts) {
       .map((e) => `${e.tagName.toLowerCase()}.${String(e.className).split(" ")[0]}`)
   )
   const phoneFigs = await page.$$eval("figure svg[role=img]", (els) => els.filter((e) => e.getBoundingClientRect().width > 150).length)
-  if (phoneFigs !== 3) fail(`phone: ${phoneFigs} figures visible (expected 3)`)
+  if (phoneFigs !== 4) fail(`phone: ${phoneFigs} figures visible (expected 4)`)
   if (clipped.length) fail(`phone: cut off at the right edge: ${[...new Set(clipped)].slice(0, 6).join(", ")}`)
   for (const lib of ["ScrollTrigger", "lenis", "gsap-", "Magnet"])
     if (requests.some((r) => r.includes(lib))) fail(`phone: downloaded ${lib}, which is desktop-only`)

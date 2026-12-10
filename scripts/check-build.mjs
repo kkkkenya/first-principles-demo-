@@ -14,13 +14,17 @@ const initial = [...html0.matchAll(/(?:src|href)="\.\/assets\/([^"]+\.js)"/g)].m
 const initialGz = initial.reduce((n, f) => n + zlib.gzipSync(fs.readFileSync(path.join(dist, "assets", f))).length, 0)
 const BUDGET = 100 * 1024
 if (initialGz > BUDGET) errors.push(`initial JS is ${(initialGz / 1024).toFixed(1)} KB gzipped, budget ${BUDGET / 1024} KB`)
-for (const f of ["index.html", "gregory.webp", "sw.js", "favicon.svg"])
+for (const f of ["index.html", "sw.js", "favicon.svg"])
   if (!fs.existsSync(path.join(dist, f))) errors.push(`missing in build: ${f}`)
 const html = fs.readFileSync(path.join(dist, "index.html"), "utf8")
 if (html.includes("/src/")) errors.push("index.html still points at /src")
 if (!html.includes("./assets/")) errors.push("assets not referenced with relative paths")
 const bundle = js.map((f) => fs.readFileSync(path.join(dist, "assets", f), "utf8")).join("")
 if (bundle.includes("gregory.png")) errors.push("bundle references the 1.8 MB gregory.png")
+// The founder's photo was taken off the site on request: it must not come back by accident.
+if (/gregory\.(webp|png|jpe?g)/.test(bundle + fs.readFileSync(path.join(dist, "index.html"), "utf8")))
+  errors.push("the site references Gregory's photo, which was removed on request")
+if (fs.readdirSync(dist).some((f) => /^gregory\./.test(f))) errors.push("dist contains Gregory's photo")
 if (/markers:\s*!0|markers:\s*true/.test(bundle)) errors.push("ScrollTrigger markers left on")
 
 if (errors.length) { console.error("BUILD CHECK FAILED\n- " + errors.join("\n- ")); process.exit(1) }

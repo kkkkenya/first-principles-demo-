@@ -25,12 +25,12 @@ function PriceLines({ p }) {
 export function Programmes() {
   return (
     <section id="programmes" className="chapter py-16 lg:py-24" aria-labelledby="prog-h">
-      <p className="num" aria-hidden="true">6</p>
+      <p className="num" aria-hidden="true">7</p>
       <h2 id="prog-h" className="main">{programmes.heading}</h2>
       <p className="side note mt-4 lg:mt-3">{programmes.capacity}</p>
 
       <figure className="wide mt-10">
-        <figcaption className="caption mb-3"><b>Table 6.1</b> Programmes, who they're for, and what they cost.</figcaption>
+        <figcaption className="caption mb-3"><b>Table 7.1</b> Programmes, who they're for, and what they cost.</figcaption>
 
         {/* Wide screens: a real table. */}
         <table className="tbl hidden md:table">
@@ -77,7 +77,7 @@ export function Programmes() {
 export function Diagnostic() {
   return (
     <section className="chapter py-16 lg:py-24" aria-labelledby="diag-h">
-      <p className="num" aria-hidden="true">7</p>
+      <p className="num" aria-hidden="true">8</p>
       <div className="main">
         <h2 id="diag-h">{diagnostic.heading}</h2>
         <p className="mt-5"><Marked text={diagnostic.body} /></p>
@@ -96,7 +96,7 @@ export function Diagnostic() {
             ))}
           </dl>
         </div>
-        <figcaption className="caption mt-3"><b>Figure 7.1</b> What a parent receives after the diagnostic.</figcaption>
+        <figcaption className="caption mt-3"><b>Figure 8.1</b> What a parent receives after the diagnostic.</figcaption>
       </figure>
     </section>
   )
@@ -105,7 +105,7 @@ export function Diagnostic() {
 export function Safety() {
   return (
     <section className="chapter py-16 lg:py-24" aria-labelledby="safe-h">
-      <p className="num" aria-hidden="true">8</p>
+      <p className="num" aria-hidden="true">9</p>
       <div className="main">
         <h2 id="safe-h">{safety.heading}</h2>
         <ul className="mt-8 space-y-4">
@@ -121,28 +121,41 @@ export function Safety() {
   )
 }
 
+/** Placeholder portrait until real photos arrive. */
+function Portrait({ name }) {
+  return (
+    <div className="graph flex aspect-[4/5] w-full max-w-[12rem] items-end justify-center overflow-hidden rounded-[3px] border border-dashed border-muted/50">
+      <svg viewBox="0 0 100 100" className="w-3/4" aria-hidden="true">
+        <circle cx="50" cy="38" r="17" fill="#dfe2e8" />
+        <path d="M14 100 C 16 72, 34 62, 50 62 C 66 62, 84 72, 86 100 Z" fill="#dfe2e8" />
+      </svg>
+      <span className="sr-only">Photo of {name} to come</span>
+    </div>
+  )
+}
+
 export function About() {
   return (
     <section id="about" className="chapter py-16 lg:py-24" aria-labelledby="about-h">
-      <p className="num lg:row-start-1" aria-hidden="true">9</p>
-      <div className="main lg:row-start-1">
+      <p className="num" aria-hidden="true">10</p>
+      <div className="main">
         <h2 id="about-h">{about.heading}</h2>
-        <div className="mt-6 space-y-4">
-          {about.paragraphs.map((p) => <p key={p}><Marked text={p} /></p>)}
-        </div>
-        <dl className="ui mt-8 divide-y divide-rule border-y border-rule text-[0.95rem]">
-          {about.facts.map((f) => (
-            <div key={f.k} className="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-4">
-              <dt className="font-semibold text-muted">{f.k}</dt>
-              <dd className="font-medium">{f.v}</dd>
-            </div>
-          ))}
-        </dl>
+        <p className="mt-4 text-ink/85">{about.lead}</p>
       </div>
-      <figure className="side mt-10 lg:row-start-1 lg:mt-3">
-        <img src="./gregory.webp" width="720" height="1082" loading="lazy" alt="Gregory, the tutor, in a dark suit" className="w-full max-w-[17rem] rounded-[3px]" />
-        <figcaption className="caption mt-3"><b>Figure 9.1</b> Gregory, Kenyatta University.</figcaption>
+      <figure className="wide mt-10">
+        <ul className="grid gap-8 sm:grid-cols-3">
+          {about.team.map((t, i) => (
+            <li key={i}>
+              <Portrait name={t.name} />
+              <p className="mt-4 text-[1.2rem] font-medium">{t.name}</p>
+              <p className="ui text-sm font-semibold text-pen">{t.subjects}</p>
+              <p className="ui mt-1 text-[0.92rem] text-muted">{t.detail}</p>
+            </li>
+          ))}
+        </ul>
+        <figcaption className="caption mt-4"><b>Figure 10.1</b> The team. Photos to come.</figcaption>
       </figure>
+      <p className="main mt-10"><Marked text={about.story} /></p>
     </section>
   )
 }
@@ -150,7 +163,7 @@ export function About() {
 export function Exercises() {
   return (
     <section id="exercises" className="chapter py-16 lg:py-24" aria-labelledby="ex-h">
-      <p className="num" aria-hidden="true">10</p>
+      <p className="num" aria-hidden="true">11</p>
       <div className="main">
         <h2 id="ex-h">Exercises</h2>
         <p className="mt-4 text-ink/85">Questions parents ask, with answers.</p>
@@ -158,7 +171,7 @@ export function Exercises() {
           {faqs.map((f, i) => (
             <details key={f.q} className="group py-5">
               <summary className="flex items-baseline gap-4">
-                <span className="ui w-10 shrink-0 text-sm font-bold text-pen">10.{i + 1}</span>
+                <span className="ui w-10 shrink-0 text-sm font-bold text-pen">11.{i + 1}</span>
                 <span className="flex-1 text-[1.15rem]">{f.q}</span>
                 <span className="ui text-sm text-muted group-open:hidden">Answer</span>
               </summary>

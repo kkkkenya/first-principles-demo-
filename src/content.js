@@ -30,7 +30,7 @@ export const hero = {
   sub: "One-to-one tutoring for Form 3–4, and for the STEM pathway in Grades 10–11. In person along Thika Road, or online. Your child learns why each method works, so an unfamiliar question doesn't throw them.",
   cta: "Book a free 30-minute diagnostic",
   ctaNote: "On WhatsApp. Online, no commitment.",
-  credential: "Taught by Gregory, a KU Mechanical Engineering student with an A at KCSE in every subject he teaches.",
+  credential: "Taught by a team of three, led by Gregory, a KU Mechanical Engineering student with an A at KCSE in every subject he teaches.",
   urgency: "Form 3 now? Your child sits the 2027 KCSE, the last one under 8-4-4.",
 }
 
@@ -52,6 +52,26 @@ export const twoWays = {
     body: "Learn the few facts each topic rests on. Build the method from them, again and again, until it's quick. When the question changes, the method still works.",
   },
   close: "The difference shows when a question looks new. ==KCSE always has a few of those.==",
+}
+
+export const lithium = {
+  heading: "Where the basics lead",
+  lead: "Most inventions you use started with a school topic someone understood properly. Here is one, from KCSE Chemistry to the phone in your hand.",
+  steps: [
+    {
+      label: "The syllabus",
+      body: "Lithium, sodium and potassium each have one outer electron, and each gives it up easily. That's why they sit together in Group 1.",
+    },
+    {
+      label: "The question",
+      body: "A battery works by moving electrons. Which metal carries the most charge for its weight? Each atom gives one electron, so the lightest atom wins: a gram of lithium carries over three times the charge of a gram of sodium.",
+    },
+    {
+      label: "The invention",
+      body: "Lithium batteries. They power almost every phone and electric car, and their inventors won the 2019 Nobel Prize in Chemistry.",
+    },
+  ],
+  close: "Nothing in that chain goes beyond KCSE Chemistry. ==It took understanding the topic, not memorising it.==",
 }
 
 export const method = {
@@ -122,7 +142,7 @@ export const deriveDrill = {
 export const programmes = {
   heading: "Programmes and prices",
   capacity: "6 one-on-one places for Term 1, 2027.",
-  fit: "It fits students scoring C+ or above in Maths who will put in 2 hours of their own work a week. It's not for last-week cramming. If your child needs help to pass, I'll point you to someone better suited.",
+  fit: "It fits students scoring C+ or above in Maths who will put in 2 hours of their own work a week. It's not for last-week cramming. If your child needs help to pass, we'll point you to someone better suited.",
   items: [
     {
       id: "kcse",
@@ -168,7 +188,7 @@ export const programmes = {
 
 export const diagnostic = {
   heading: "What the free diagnostic gives you",
-  body: "Thirty minutes online. Your child works through a few questions with me while thinking out loud. Afterwards you get a short written note: what's solid, where the reasoning breaks, and a plan. ==It's yours to keep whether or not you continue.==",
+  body: "Thirty minutes online. Your child works through a few questions with a tutor while thinking out loud. Afterwards you get a short written note: what's solid, where the reasoning breaks, and a plan. ==It's yours to keep whether or not you continue.==",
   sample: {
     title: "Diagnostic note",
     rows: [
@@ -196,16 +216,20 @@ export const safety = {
 
 export const about = {
   heading: "Who's teaching",
-  paragraphs: [
-    "I'm Gregory. I study Mechanical Engineering at Kenyatta University, where memorised formulas stop working and building from what's true is the whole job.",
-    "I sat KCSE at a day school whose funding was cut in my final year. Only the Form Fours were left in the compound, with too few teachers to go round. I had every excuse. ==I decided I'd rather have the answer,== and came out with an A- overall and an A in each of the three subjects I now teach.",
-    "I'm not a certified teacher. What I bring is recent memory of exactly where these subjects get hard, and a degree that runs on the method I teach.",
+  lead: "Three tutors. Each one teaches only the subjects they scored an A in at KCSE.",
+  // PLACEHOLDER: tutors 2 and 3 are not confirmed yet. Replace name, subjects and detail,
+  // then drop `placeholder: true`. check-content.mjs warns while any placeholder is left.
+  team: [
+    {
+      name: "Gregory",
+      subjects: "Maths, Physics, Chemistry",
+      detail: "Founder. Mechanical Engineering, Kenyatta University. A- at KCSE, with an A in all three subjects.",
+    },
+    { name: "Tutor name", subjects: "Subjects to confirm", detail: "Degree and university to confirm.", placeholder: true },
+    { name: "Tutor name", subjects: "Subjects to confirm", detail: "Degree and university to confirm.", placeholder: true },
   ],
-  facts: [
-    { k: "KCSE", v: "A- overall; A in Maths, Physics, Chemistry" },
-    { k: "Studying", v: "Mechanical Engineering, Kenyatta University" },
-    { k: "Also", v: "Class Representative; Vice Chair, Mechanical Engineering Students' Association" },
-  ],
+  story:
+    "Gregory sat KCSE at a day school whose funding was cut in his final year. Only the Form Fours were left in the compound, with too few teachers to go round. With no one to copy from, ==he rebuilt each topic from what was true,== and came out with an A in Maths, Physics and Chemistry. That's the method the whole team teaches.",
 }
 
 export const faqs = [
@@ -214,8 +238,8 @@ export const faqs = [
     a: "No. Only the core ideas get rebuilt from scratch, and only once. Everything routine is drilled for speed, and full papers are done under time every few weeks.",
   },
   {
-    q: "You're not a certified teacher. Why you?",
-    a: "Certification trains people to deliver a syllabus. This is different: it's coaching a student to reason through it. I sat the same exam recently, from a school with fewer resources than most, and I now study a subject that runs on this method. The free diagnostic lets you judge for yourself.",
+    q: "Are the tutors certified teachers?",
+    a: "No. Certification trains people to deliver a syllabus. This is coaching a student to reason through it. Every tutor sat KCSE recently, scored an A in each subject they teach, and studies a degree that runs on this method. The free diagnostic lets you judge for yourself.",
   },
   {
     q: "Where do in-person sessions happen?",
@@ -238,7 +262,7 @@ export const faqs = [
 export const finalCta = {
   heading: "Start with the free diagnostic",
   body: "30 minutes online. You get a written note of the gaps and a plan, whether or not you continue.",
-  student: "Are you a student? Message me yourself and add a parent to the chat.",
+  student: "Are you a student? Message us yourself and add a parent to the chat.",
 }
 
 export const privacy = [

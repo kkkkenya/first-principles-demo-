@@ -48,4 +48,8 @@ for (const must of ["under 18", "shared room", "Good Conduct", "24 hours", "M-Pe
   if (!c.safety.items.some((s) => s.includes(must))) fail(`safety block missing: ${must}`)
 
 if (errors.length) { console.error("CONTENT CHECK FAILED\n- " + errors.join("\n- ")); process.exit(1) }
-console.log("content check: ok (8 rules)")
+// Placeholders are allowed for now, but say so every run so they don't ship unnoticed.
+const placeholders = c.about.team.filter((t) => t.placeholder).length
+if (placeholders) console.warn(`content check: WARNING ${placeholders} team member(s) are still placeholders`)
+if (c.about.team.length !== 3) fail(`team should have 3 tutors, has ${c.about.team.length}`)
+console.log("content check: ok (9 rules)")

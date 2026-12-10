@@ -48,12 +48,12 @@ export function Method() {
   return (
     <section id="method" className="py-16 lg:py-24" aria-labelledby="method-h">
       <div className="chapter">
-        <p className="num" aria-hidden="true">3</p>
+        <p className="num" aria-hidden="true">4</p>
         <div className="main">
           <h2 id="method-h">{method.heading}</h2>
           <p className="mt-4 text-ink/85">{method.lead}</p>
           <div className="boxed mt-10">
-            <p className="ui text-sm font-bold">Example 3.1</p>
+            <p className="ui text-sm font-bold">Example 4.1</p>
             <p className="mt-1 text-[1.2rem] italic leading-snug">{method.question}</p>
           </div>
           <RampFigure className="mt-8 max-w-[30rem]" />
@@ -69,7 +69,7 @@ export function Method() {
               {s.tex && (
                 <div className="mt-4 flex items-baseline justify-between gap-6 overflow-x-auto">
                   <M k={s.tex} />
-                  <span className="ui text-sm text-muted">(3.1)</span>
+                  <span className="ui text-sm text-muted">(4.1)</span>
                 </div>
               )}
             </div>
@@ -112,7 +112,7 @@ export function Ladder() {
   return (
     <section ref={root} className="flex min-h-svh items-center bg-paper py-16" aria-labelledby="ladder-h">
       <div className="chapter w-full">
-        <p className="num" aria-hidden="true">4</p>
+        <p className="num" aria-hidden="true">5</p>
         <div className="main">
           <h2 id="ladder-h">{ladder.heading}</h2>
           <p className="mt-4 text-ink/85">{ladder.lead}</p>
@@ -124,7 +124,7 @@ export function Ladder() {
             ))}
           </ol>
           <div className="bedrock boxed mt-10">
-            <p className="ui text-sm font-bold">Definition 4.1</p>
+            <p className="ui text-sm font-bold">Definition 5.1</p>
             <p className="mt-1 text-[1.2rem] leading-snug"><Marked text={ladder.bedrock} /></p>
           </div>
         </div>
@@ -137,7 +137,7 @@ export function Ladder() {
 export function DeriveDrill() {
   return (
     <section id="derive-drill" className="chapter py-16 lg:py-24" aria-labelledby="dd-h">
-      <p className="num" aria-hidden="true">5</p>
+      <p className="num" aria-hidden="true">6</p>
       <div className="main">
         <h2 id="dd-h">{deriveDrill.heading}</h2>
         <p className="mt-4 text-ink/85">{deriveDrill.lead}</p>
