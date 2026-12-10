@@ -8,14 +8,11 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node scripts/check-content.mjs && npm run build && node scripts/check-build.mjs && node scripts/check-browser.mjs",
-    "predev": "node scripts/build-math.mjs",
-    "prebuild": "node scripts/build-math.mjs"
+    "test": "node scripts/check-content.mjs && npm run build && node scripts/check-build.mjs && node scripts/check-browser.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
     "gsap": "^3.15.1",
-    "katex": "^0.19.1",
     "lenis": "^1.3.30",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

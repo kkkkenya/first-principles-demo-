@@ -39,7 +39,6 @@ for (const p of c.programmes.items) for (const pr of p.prices) {
 // A mangled non-breaking-space escape shows up on the page as "00a0". It must never ship.
 if (/00a0/i.test(JSON.stringify(Object.entries(c).filter(([k]) => k !== "tex"))))
   fail("copy contains a broken escape (00a0)")
-if (!/=\s1\.$/.test(c.hero.proof)) fail("hero.proof must end with the result = 1.")
 if (!c.hero.headlineEnd || !/\.$/.test(c.hero.headlineEnd)) fail("hero.headlineEnd missing or not a full stop")
 for (const v of JSON.stringify(c).match(/==[^=]*==/g) || []) if (v.length < 6) fail(`empty highlight ${v}`)
 

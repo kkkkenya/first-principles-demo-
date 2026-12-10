@@ -1,13 +1,7 @@
 import { useEffect, useRef, useState } from "react"
 import { WaLink, WaIcon } from "./WaLink.jsx"
-import { Marked } from "./Marked.jsx"
 import { Tick } from "./Hero.jsx"
-import { programmes, diagnostic, safety, about, faqs, finalCta, privacy, messages, brand } from "../content.js"
-
-// Footnote marks for programmes that carry terms.
-const marks = ["*", "†", "‡"]
-const withNotes = programmes.items.filter((p) => p.terms)
-const mark = (p) => marks[withNotes.indexOf(p)]
+import { programmes, diagnostic, safety, about, faqs, privacy, messages, brand } from "../content.js"
 
 function PriceLines({ p }) {
   return (
@@ -24,110 +18,35 @@ function PriceLines({ p }) {
 
 export function Programmes() {
   return (
-    <section id="programmes" className="chapter py-16 lg:py-24" aria-labelledby="prog-h">
-      <p className="num" aria-hidden="true">7</p>
-      <h2 id="prog-h" className="main">{programmes.heading}</h2>
-      <p className="side note mt-4 lg:mt-3">{programmes.capacity}</p>
-
-      <figure className="wide mt-10">
-        <figcaption className="caption mb-3"><b>Table 7.1</b> Programmes, who they're for, and what they cost.</figcaption>
-
-        {/* Wide screens: a real table. */}
-        <table className="tbl hidden md:table">
-          <thead>
-            <tr><th className="w-[30%]">Programme</th><th>What it is</th><th className="w-[30%]">Price</th></tr>
-          </thead>
-          <tbody>
-            {programmes.items.map((p) => (
-              <tr key={p.id}>
-                <td>
-                  <p className="text-[1.1rem] font-bold">{p.name}{mark(p) && <sup className="text-pen">{mark(p)}</sup>}</p>
-                  <p className="text-muted">{p.who}</p>
-                  <WaLink message={messages[p.message]} where={`programme-${p.id}`} className="link mt-3 inline-block text-[0.95rem]">{p.cta}</WaLink>
-                </td>
-                <td className="font-serif text-[1.05rem] leading-relaxed">{p.body}</td>
-                <td><PriceLines p={p} /></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-
-        {/* Phones: the same rows, stacked. */}
-        <div className="ui divide-y divide-rule border-y-2 border-ink md:hidden">
-          {programmes.items.map((p) => (
-            <div key={p.id} className="py-6">
-              <p className="text-[1.15rem] font-bold">{p.name}{mark(p) && <sup className="text-pen">{mark(p)}</sup>}</p>
-              <p className="text-muted">{p.who}</p>
-              <p className="mt-3 font-serif text-[1.05rem] leading-relaxed">{p.body}</p>
-              <div className="mt-4"><PriceLines p={p} /></div>
-              <WaLink message={messages[p.message]} where={`programme-${p.id}-m`} className="link mt-4 inline-block">{p.cta}</WaLink>
-            </div>
-          ))}
-        </div>
-
-        <div className="ui mt-4 space-y-1.5 text-[0.88rem] text-muted">
-          {withNotes.map((p) => <p key={p.id}><span className="text-pen">{mark(p)}</span> {p.name}: {p.terms}</p>)}
-        </div>
-      </figure>
-      <p className="main mt-8 text-ink/85">{programmes.fit}</p>
-    </section>
-  )
-}
-
-export function Diagnostic() {
-  return (
-    <section className="chapter py-16 lg:py-24" aria-labelledby="diag-h">
-      <p className="num" aria-hidden="true">8</p>
-      <div className="main">
-        <h2 id="diag-h">{diagnostic.heading}</h2>
-        <p className="mt-5"><Marked text={diagnostic.body} /></p>
-        <WaLink message={messages.diagnostic} where="diagnostic" className="btn mt-8">Book the free diagnostic</WaLink>
+    <section id="programmes" className="chapter py-9 sm:py-12 lg:py-16" aria-labelledby="prog-h">
+      <div className="wide flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
+        <h2 id="prog-h">{programmes.heading}</h2>
+        <p className="ui text-sm font-semibold text-pen">{programmes.capacity}</p>
       </div>
-      <figure className="main mt-12">
-        <div className="graph relative rotate-[0.6deg] rounded-[3px] border border-graph p-6 shadow-[0_14px_30px_-18px_rgb(0_0_0/0.35)] sm:p-8">
-          <p className="ui absolute right-5 top-4 rotate-[5deg] rounded-sm border-2 border-pen px-2 text-xs font-bold text-pen">Sample</p>
-          <p className="ui font-bold">{diagnostic.sample.title}</p>
-          <dl className="mt-5 space-y-4">
-            {diagnostic.sample.rows.map((r) => (
-              <div key={r.k} className="grid gap-1 sm:grid-cols-[6.5rem_1fr] sm:gap-4">
-                <dt className="ui text-sm font-semibold text-muted sm:pt-1">{r.k}</dt>
-                <dd className="font-hand text-[1.15rem] leading-snug text-biro">{r.v}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-        <figcaption className="caption mt-3"><b>Figure 8.1</b> What a parent receives after the diagnostic.</figcaption>
-      </figure>
+      <ul className="ui wide mt-8 grid gap-6 md:grid-cols-3">
+        {programmes.items.map((p) => (
+          <li key={p.id} className="flex flex-col border-t-2 border-ink pt-4">
+            <p className="text-[1.1rem] font-bold">{p.name}</p>
+            <p className="text-sm text-muted">{p.who}</p>
+            <p className="mt-2 font-serif text-[1.02rem] leading-snug text-ink/85">{p.body}</p>
+            <div className="mt-3 text-[0.95rem]"><PriceLines p={p} /></div>
+            {p.terms && <p className="mt-2 text-[0.8rem] leading-snug text-muted">{p.terms}</p>}
+            <WaLink message={messages[p.message]} where={`programme-${p.id}`} className="link mt-3 self-start py-1 text-[0.95rem]">{p.cta}</WaLink>
+          </li>
+        ))}
+      </ul>
+      <p className="wide mt-6 text-[1rem] text-ink/75">{programmes.fit}</p>
     </section>
   )
 }
 
-export function Safety() {
+/** Placeholder avatar until real photos arrive. */
+function Avatar({ name }) {
   return (
-    <section className="chapter py-16 lg:py-24" aria-labelledby="safe-h">
-      <p className="num" aria-hidden="true">9</p>
-      <div className="main">
-        <h2 id="safe-h">{safety.heading}</h2>
-        <ul className="mt-8 space-y-4">
-          {safety.items.map((it) => (
-            <li key={it} className="flex gap-4">
-              <Tick className="mt-1 h-5 w-6 shrink-0" />
-              <span>{it}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  )
-}
-
-/** Placeholder portrait until real photos arrive. */
-function Portrait({ name }) {
-  return (
-    <div className="graph flex aspect-[4/5] w-full max-w-[12rem] items-end justify-center overflow-hidden rounded-[3px] border border-dashed border-muted/50">
+    <div className="graph flex h-16 w-16 shrink-0 items-end justify-center overflow-hidden rounded-full border border-dashed border-muted/50">
       <svg viewBox="0 0 100 100" className="w-3/4" aria-hidden="true">
-        <circle cx="50" cy="38" r="17" fill="#dfe2e8" />
-        <path d="M14 100 C 16 72, 34 62, 50 62 C 66 62, 84 72, 86 100 Z" fill="#dfe2e8" />
+        <circle cx="50" cy="40" r="18" fill="#dfe2e8" />
+        <path d="M12 100 C 14 72, 34 64, 50 64 C 66 64, 86 72, 88 100 Z" fill="#dfe2e8" />
       </svg>
       <span className="sr-only">Photo of {name} to come</span>
     </div>
@@ -136,64 +55,71 @@ function Portrait({ name }) {
 
 export function About() {
   return (
-    <section id="about" className="chapter py-16 lg:py-24" aria-labelledby="about-h">
-      <p className="num" aria-hidden="true">10</p>
-      <div className="main">
+    <section id="about" className="chapter py-9 sm:py-12 lg:py-16" aria-labelledby="about-h">
+      <div className="wide">
         <h2 id="about-h">{about.heading}</h2>
-        <p className="mt-4 text-ink/85">{about.lead}</p>
+        <p className="mt-3 text-ink/85">{about.lead}</p>
       </div>
-      <figure className="wide mt-10">
-        <ul className="grid gap-8 sm:grid-cols-3">
-          {about.team.map((t, i) => (
-            <li key={i}>
-              <Portrait name={t.name} />
-              <p className="mt-4 text-[1.2rem] font-medium">{t.name}</p>
-              <p className="ui text-sm font-semibold text-pen">{t.subjects}</p>
-              <p className="ui mt-1 text-[0.92rem] text-muted">{t.detail}</p>
+      <ul className="wide mt-8 grid gap-6 sm:grid-cols-3">
+        {about.team.map((t, i) => (
+          <li key={i} className="flex items-center gap-4">
+            <Avatar name={t.name} />
+            <div className="ui">
+              <p className="font-serif text-[1.15rem] font-medium">{t.name}</p>
+              <p className="text-sm font-semibold text-pen">{t.subjects}</p>
+              <p className="text-[0.85rem] text-muted">{t.detail}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+export function Questions() {
+  const items = [
+    {
+      q: safety.heading,
+      a: (
+        <ul className="space-y-2">
+          {safety.items.map((it) => (
+            <li key={it} className="flex gap-3">
+              <Tick className="mt-1 h-4 w-5 shrink-0" />
+              <span>{it}</span>
             </li>
           ))}
         </ul>
-        <figcaption className="caption mt-4"><b>Figure 10.1</b> The team. Photos to come.</figcaption>
-      </figure>
-      <p className="main mt-10"><Marked text={about.story} /></p>
-    </section>
-  )
-}
-
-export function Exercises() {
+      ),
+    },
+    ...faqs.map((f) => ({ q: f.q, a: <p>{f.a}</p> })),
+  ]
   return (
-    <section id="exercises" className="chapter py-16 lg:py-24" aria-labelledby="ex-h">
-      <p className="num" aria-hidden="true">11</p>
-      <div className="main">
-        <h2 id="ex-h">Exercises</h2>
-        <p className="mt-4 text-ink/85">Questions parents ask, with answers.</p>
-        <div className="mt-8 divide-y divide-rule border-y border-rule">
-          {faqs.map((f, i) => (
-            <details key={f.q} className="group py-5">
-              <summary className="flex items-baseline gap-4">
-                <span className="ui w-10 shrink-0 text-sm font-bold text-pen">11.{i + 1}</span>
-                <span className="flex-1 text-[1.15rem]">{f.q}</span>
-                <span className="ui text-sm text-muted group-open:hidden">Answer</span>
-              </summary>
-              <p className="mt-3 pl-14 text-ink/85"><em>Answer.</em> {f.a}</p>
-            </details>
-          ))}
-        </div>
+    <section id="questions" className="chapter py-9 sm:py-12 lg:py-16" aria-labelledby="q-h">
+      <h2 id="q-h" className="wide">Questions</h2>
+      <div className="wide mt-6 divide-y divide-rule border-y border-rule">
+        {items.map((f) => (
+          <details key={f.q} className="group py-4">
+            <summary className="flex items-baseline justify-between gap-4 py-1">
+              <span className="text-[1.12rem]">{f.q}</span>
+              <span className="ui text-xl leading-none text-pen transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <div className="mt-3 max-w-[44rem] text-ink/85">{f.a}</div>
+          </details>
+        ))}
       </div>
     </section>
   )
 }
 
-export function Summary() {
+export function Diagnostic() {
   return (
-    <section className="chapter pb-24 pt-8" aria-labelledby="final-h">
-      <div className="main boxed !border-l-pen">
-        <p className="ui text-sm font-bold text-pen">Summary</p>
-        <h2 id="final-h" className="mt-2">{finalCta.heading}</h2>
-        <p className="mt-4 text-ink/85">{finalCta.body}</p>
-        <WaLink message={messages.diagnostic} where="final" className="btn mt-8">Book the free diagnostic</WaLink>
-        <p className="mt-6">
-          <WaLink message={messages.student} where="final-student" className="link font-medium">{finalCta.student}</WaLink>
+    <section className="chapter pb-16 pt-8 lg:pb-20" aria-labelledby="final-h">
+      <div className="wide boxed !border-l-pen">
+        <h2 id="final-h">{diagnostic.heading}</h2>
+        <p className="mt-3 max-w-[40rem] text-ink/85">{diagnostic.body}</p>
+        <WaLink message={messages.diagnostic} where="final" className="btn mt-6">Book the free diagnostic</WaLink>
+        <p className="mt-5">
+          <WaLink message={messages.student} where="final-student" className="link ui text-[0.95rem] font-medium">{diagnostic.student}</WaLink>
         </p>
       </div>
     </section>
@@ -203,7 +129,7 @@ export function Summary() {
 export function Footer({ onPrivacy }) {
   return (
     <footer className="chapter ui">
-      <div className="wide flex flex-col gap-3 border-t border-rule pb-28 pt-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between md:pb-10">
+      <div className="wide flex flex-col gap-3 border-t border-rule pb-28 pt-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between md:pb-8">
         <p className="font-bold text-ink">First Principles, Nairobi</p>
         <div className="flex flex-wrap gap-x-6 gap-y-1">
           <a className="inline-block py-2 hover:text-ink" href={`mailto:${brand.email}`}>{brand.email}</a>

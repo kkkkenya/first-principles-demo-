@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react"
 import { desktopMotion, startSmoothScroll } from "./lib/motion.js"
 import { Header, Hero } from "./components/Hero.jsx"
-import { TwoWays, Method, Ladder, DeriveDrill } from "./components/Method.jsx"
-import { Lithium } from "./components/Lithium.jsx"
-import { Programmes, Diagnostic, Safety, About, Exercises, Summary, Footer, PrivacyDialog, MobileBar } from "./components/Offer.jsx"
+import { How } from "./components/Method.jsx"
+import { Programmes, About, Questions, Diagnostic, Footer, PrivacyDialog, MobileBar } from "./components/Offer.jsx"
 
 /** Smooth scroll on desktop with a mouse or trackpad. Phones keep native touch scrolling. */
 function useSmoothScroll() {
@@ -28,17 +27,11 @@ export default function App() {
       <Header />
       <main>
         <Hero />
-        <TwoWays />
-        <Lithium />
-        <Method />
-        <Ladder />
-        <DeriveDrill />
+        <How />
         <Programmes />
-        <Diagnostic />
-        <Safety />
         <About />
-        <Exercises />
-        <Summary />
+        <Questions />
+        <Diagnostic />
       </main>
       <Footer onPrivacy={() => setPrivacyOpen(true)} />
       <PrivacyDialog open={privacyOpen} onClose={() => setPrivacyOpen(false)} />

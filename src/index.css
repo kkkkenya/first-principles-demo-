@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import "katex/dist/katex.min.css";
 
 @theme {
   --color-paper: #ffffff;
@@ -20,8 +19,9 @@
   body {
     color: var(--color-ink);
     font-family: var(--font-serif);
-    font-size: 1.1875rem;
-    line-height: 1.62;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    @media (min-width: 640px) { font-size: 1.1875rem; line-height: 1.62; }
     font-optical-sizing: auto;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
@@ -32,7 +32,6 @@
   p { text-wrap: pretty; }
   :focus-visible { outline: 2px solid var(--color-pen); outline-offset: 3px; border-radius: 2px; }
   dialog::backdrop { background: rgb(27 27 27 / .4); }
-  .katex { font-size: 1.12em; }
 }
 
 @layer components {
