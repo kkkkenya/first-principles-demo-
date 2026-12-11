@@ -83,11 +83,15 @@ async function screens(page) {
   // The subject slider moves on: Next shows Physics, and the tab follows.
   await page.evaluate(() => scrollTo(0, 0))
   await wait(400)
+  // The first click pauses autoplay (and may land mid-transition); the second is measured.
+  await page.getByRole("button", { name: "Next subject" }).click()
+  await wait(1400)
   const before = await page.$eval('[role="tab"][aria-selected="true"]', (t) => t.textContent)
   await page.getByRole("button", { name: "Next subject" }).click()
   await wait(1400)
   const after = await page.$eval('[role="tab"][aria-selected="true"]', (t) => t.textContent)
-  if (before === after) fail(`desktop: Next subject did not change the slide (${before})`)
+  const order = ["Maths", "Physics", "Chemistry"]
+  if (after !== order[(order.indexOf(before) + 1) % 3]) fail(`desktop: Next went from ${before} to ${after}`)
   const shown = await page.$$eval(".slide.cur", (s) => s.map((x) => x.getAttribute("aria-label")))
   if (shown.length !== 1 || shown[0] !== after) fail(`desktop: visible slide ${shown} does not match tab ${after}`)
   for (const id of ["how", "programmes", "about", "questions"])
