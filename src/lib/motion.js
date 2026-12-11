@@ -46,6 +46,17 @@ export async function startDesktopMotion() {
     gsap.fromTo(g, { xPercent: -8 }, { xPercent: 8, ease: "none", scrollTrigger: { trigger: g.parentElement, start: "top bottom", end: "bottom top", scrub: true } })
   )
 
+  // How it works: a pencil draws the trail through the four cards as the section scrolls by.
+  let trail
+  const ink = document.querySelector(".trail-ink"), pencil = document.querySelector(".pencil")
+  if (ink && pencil) {
+    const { MotionPathPlugin } = await import("gsap/MotionPathPlugin")
+    gsap.registerPlugin(MotionPathPlugin)
+    trail = gsap.timeline({ scrollTrigger: { trigger: ".trail", start: "top 80%", end: "bottom 45%", scrub: 0.8 } })
+      .fromTo(ink, { strokeDashoffset: 1 }, { strokeDashoffset: 0, ease: "none" }, 0)
+      .fromTo(pencil, { opacity: 1 }, { opacity: 1, ease: "none", motionPath: { path: ink, align: ink, alignOrigin: [0, 0.5], autoRotate: 180 } }, 0)
+  }
+
   // Reveals: each group rises in, staggered, once (split headings animate their words instead).
   const els = gsap.utils.toArray(".rv:not(.split)")
   gsap.set(els, { opacity: 0, y: 34 })
@@ -63,6 +74,7 @@ export async function startDesktopMotion() {
     triggers.forEach((t) => t.kill())
     pops.forEach((t) => t.kill())
     chips.forEach((t) => t.kill())
+    trail?.scrollTrigger?.kill()
     ;[...words, ...nums, ...ghosts].forEach((t) => t.scrollTrigger?.kill())
     drift.forEach((t) => t.scrollTrigger?.kill())
     gsap.ticker.remove(tick)

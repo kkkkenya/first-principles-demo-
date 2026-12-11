@@ -96,11 +96,22 @@
 .deco { position: absolute; display: block; aspect-ratio: 1; }
 .deco svg { width: 100%; height: auto; display: block; }
 
-.steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-.steps li { border-top: 2px solid rgb(255 255 255 / .8); padding-top: 18px; }
-.steps b { display: block; margin-bottom: 14px; font-size: 64px; line-height: 1; letter-spacing: -.04em; }
-.steps h3 { margin: 0 0 8px; font-size: 22px; letter-spacing: -.02em; }
-.steps p { margin: 0; font-weight: 500; line-height: 1.5; font-size: 16px; }
+.trail { position: relative; }
+.trail-path { position: absolute; left: -4%; top: -40px; width: 108%; height: calc(100% + 80px); overflow: visible; pointer-events: none; }
+.trail-path path { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.trail-dash { stroke: rgb(255 255 255 / .55); stroke-width: 3; stroke-dasharray: 2 12; }
+.trail-ink { stroke: #fff; stroke-width: 4; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.pencil { position: absolute; left: 0; top: 0; width: 64px; height: 16px; z-index: 0; opacity: 0; pointer-events: none; filter: drop-shadow(0 4px 6px rgb(40 30 70 / .3)); }
+.pencil svg { width: 100%; height: 100%; display: block; }
+.steps { position: relative; z-index: 1; list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 34px; align-items: start; }
+.step { gap: 4px; padding: 24px 26px 28px; }
+.steps .step:nth-child(2) { margin-top: 90px; }
+.steps .step:nth-child(4) { margin-top: 90px; }
+.step-art { display: block; width: 100%; height: 96px; margin-bottom: 8px; }
+.step-art svg { width: 100%; height: 100%; display: block; }
+.step b { display: block; font-size: 46px; line-height: 1; letter-spacing: -.04em; color: var(--sh); }
+.step h3 { margin: 4px 0 4px; font-size: 21px; letter-spacing: -.02em; line-height: 1.2; }
+.step p { margin: 0; font-weight: 500; line-height: 1.5; font-size: 15px; }
 
 .cap { margin: -36px 0 56px; font-weight: 600; font-size: 16px; }
 .cards { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
@@ -160,6 +171,54 @@
 .mbar a { display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--color-ink); color: #fff; font-weight: 700; padding: 15px; border-radius: 999px; box-shadow: 0 10px 24px -10px rgb(0 0 0 / .5); }
 @media (min-width: 821px) { .mbar { display: none; } }
 
+/* ---------------- moving parts in the cut-outs ---------------- */
+.an { transform-box: view-box; }
+@media (prefers-reduced-motion: no-preference) {
+  .swing { transform-origin: 150px 30px; animation: swing 4.2s ease-in-out infinite alternate; }
+  .leg { transform-origin: 150px 70px; animation: leg 2.6s ease-in-out infinite alternate; }
+  .arc { stroke-dasharray: 130; animation: draw 2.6s ease-in-out infinite alternate; }
+  .sweep { transform-origin: 110px 115px; animation: sweep 3.4s ease-in-out infinite alternate; }
+  .field { stroke-dasharray: 22 16; animation: flow 1.4s linear infinite; }
+  .field.f2 { animation-duration: 2.2s; }
+  .tilt { transform-origin: 180px 200px; animation: tilt 3s ease-in-out infinite alternate; }
+  .glint { transform-origin: 30px 84px; animation: glint 2.4s ease-in-out infinite; }
+  .boing { transform-origin: 60px 0; animation: boing .9s cubic-bezier(.45, 0, .55, 1) infinite alternate; }
+  .ray { stroke-dasharray: 16 10; animation: flow 1s linear infinite; }
+  .liq { transform-origin: 150px 414px; animation: slosh 2.2s ease-in-out infinite alternate; }
+  .bub { animation: rise 2.6s ease-in infinite; }
+  .b2 { animation-delay: -.7s; animation-duration: 2.1s; }
+  .b3 { animation-delay: -1.4s; animation-duration: 3s; }
+  .b4 { animation-delay: -2s; }
+  .spin { transform-origin: 110px 110px; animation: spin 9s linear infinite; }
+  .spin.slow { transform-origin: 100px 100px; animation-duration: 22s; }
+  .pulse { transform-origin: 110px 110px; animation: pulse 1.6s ease-in-out infinite alternate; }
+  svg[viewBox="0 0 200 200"] .pulse { transform-origin: 100px 100px; }
+  .drip { transform-origin: 60px 0; animation: drip 2.8s ease-in-out infinite; }
+  .scan { animation: scan 2.6s ease-in-out infinite alternate; }
+  .drawc { stroke-dasharray: 239 239; animation: drawc 3.2s linear infinite; }
+  .orbit { transform-origin: 80px 55px; animation: spin 3.2s linear infinite; }
+  .tick { transform-origin: 80px 60px; animation: spin 6s steps(12) infinite; }
+  .dot { animation: hop .9s ease-in-out infinite alternate; }
+  .d2 { animation-delay: .15s; }
+  .d3 { animation-delay: .3s; }
+}
+@keyframes swing { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+@keyframes leg { from { transform: rotate(-7deg); } to { transform: rotate(4deg); } }
+@keyframes draw { from { stroke-dashoffset: 130; } to { stroke-dashoffset: 0; } }
+@keyframes sweep { from { transform: rotate(8deg); } to { transform: rotate(172deg); } }
+@keyframes flow { to { stroke-dashoffset: -76; } }
+@keyframes tilt { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+@keyframes glint { 0%, 60%, 100% { transform: scale(0); } 75% { transform: scale(1.3) rotate(45deg); } }
+@keyframes boing { from { transform: scaleY(1); } to { transform: scaleY(.84); } }
+@keyframes slosh { from { transform: skewY(-2.5deg); } to { transform: skewY(2.5deg); } }
+@keyframes rise { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: .8; } 100% { transform: translateY(-150px) scale(.6); opacity: 0; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pulse { to { transform: scale(1.18); } }
+@keyframes drip { 0%, 100% { transform: scaleY(1) scaleX(1); } 45% { transform: scaleY(1.08) scaleX(.95); } 60% { transform: scaleY(.96) scaleX(1.04); } }
+@keyframes scan { from { transform: translateX(0); } to { transform: translateX(72px); } }
+@keyframes drawc { from { stroke-dashoffset: 239; } to { stroke-dashoffset: 0; } }
+@keyframes hop { from { transform: translateY(3px); } to { transform: translateY(-5px); } }
+
 /* ---------------- motion helpers ---------------- */
 .wd { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
 .wd > span { display: inline-block; }
@@ -213,8 +272,14 @@
   .sec h2 { margin-bottom: 36px; }
   .cap { margin: -20px 0 44px; }
   .steps, .cards, .team { grid-template-columns: 1fr; }
-  .steps { gap: 24px; }
-  .steps b { font-size: 40px; margin-bottom: 8px; }
+  .trail-path, .pencil { display: none; }
+  .steps { gap: 14px; }
+  .steps .step:nth-child(n) { margin-top: 0; }
+  .step { display: grid; grid-template-columns: 84px 1fr; column-gap: 14px; padding: 16px 18px; }
+  .step-art { grid-row: 1 / 4; width: 84px; height: 62px; margin: 0; align-self: center; }
+  .step b { font-size: 24px; }
+  .step h3 { font-size: 17px; margin: 0; }
+  .step p { font-size: 13px; }
   .cards { gap: 56px; }
   .team { grid-template-columns: repeat(3, 1fr); gap: 10px; }
   .av { width: 84px; height: 84px; font-size: 36px; margin-bottom: 10px; }

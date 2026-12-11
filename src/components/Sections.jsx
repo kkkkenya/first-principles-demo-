@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useRef, useState } from "react"
 import { WaLink, WaIcon } from "./WaLink.jsx"
-import { art, ink } from "../lib/art.js"
+import { art, ink, stepArt } from "../lib/art.js"
 import { wipeTo } from "../lib/wipe.js"
 import { how, programmes, about, safety, faqs, diagnostic, privacy, messages, brand, subjects, subjectPages } from "../content.js"
 
@@ -20,22 +20,35 @@ function Deco({ name, shade, style }) {
   return <span className="deco" style={style} aria-hidden="true"><span className="bob" dangerouslySetInnerHTML={{ __html: art[name](shade) }} /></span>
 }
 
+// The pencil's route behind the four cards (scaled to fit; drawn by GSAP on desktop).
+const TRAIL = "M-20 120 C 120 -10, 230 40, 300 140 S 470 330, 610 250 S 780 10, 900 120 S 1080 330, 1220 210"
+
 export function How() {
   return (
-    <section id="how" className="sec" style={tone(maths)} aria-labelledby="how-h">
-      <Deco name="setsq" shade={maths.shade} style={{ right: "6%", top: "12%", width: 150 }} />
+    <section id="how" className="sec how" style={tone(maths)} aria-labelledby="how-h">
+      <Deco name="setsq" shade={maths.shade} style={{ right: "6%", top: "10%", width: 150 }} />
       <div className="wrap">
         <p className="kick rv">{how.kicker}</p>
         <h2 id="how-h" className="rv split"><Words text={how.heading} /></h2>
-        <ol className="steps">
-          {how.steps.map((s, i) => (
-            <li key={s.title} className="rv">
-              <b aria-hidden="true" className="mask"><span>0{i + 1}</span></b>
-              <h3>{s.title}</h3>
-              <p>{s.body}</p>
-            </li>
-          ))}
-        </ol>
+        <div className="trail">
+          <svg className="trail-path" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
+            <path className="trail-dash" d={TRAIL} />
+            <path className="trail-ink" d={TRAIL} pathLength="1" />
+          </svg>
+          <span className="pencil" aria-hidden="true">
+            <svg viewBox="0 0 80 20"><path d="M0 10 L14 3 H70 Q78 3 78 10 Q78 17 70 17 H14Z" fill="#fff" /><path d="M0 10 L14 3 V17Z" fill="#f3d9a4" /><path d="M0 10 L5 7.6 V12.4Z" fill="#2b2340" /><rect x="62" y="3" width="8" height="14" fill="#d6463a" /></svg>
+          </span>
+          <ol className="steps">
+            {how.steps.map((st, i) => (
+              <li key={st.title} className="card step rv">
+                <span className="step-art" aria-hidden="true" dangerouslySetInnerHTML={{ __html: stepArt[i](maths.shade) }} />
+                <b aria-hidden="true" className="mask"><span>0{i + 1}</span></b>
+                <h3>{st.title}</h3>
+                <p>{st.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   )
