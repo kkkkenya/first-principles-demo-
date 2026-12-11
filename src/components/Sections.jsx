@@ -11,7 +11,7 @@ const tone = (s) => ({ "--bg": s.bg, "--sh": s.shade })
 export function Words({ text }) {
   // The space sits between the masks: inside an inline-block it would be trimmed away.
   return text.split(" ").map((w, i, all) => (
-    <Fragment key={i}><span className="wd"><span>{w}</span></span>{i < all.length - 1 ? " " : ""}</Fragment>
+    <Fragment key={i}><span className="wd"><span style={{ "--w": i }}>{w}</span></span>{i < all.length - 1 ? " " : ""}</Fragment>
   ))
 }
 

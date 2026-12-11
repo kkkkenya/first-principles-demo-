@@ -82,7 +82,8 @@ export async function startDesktopMotion() {
   }
 }
 
-/** Phones and reduced motion: show .rv elements as they come into view (or at once). */
+/** Phones and reduced motion: show .rv elements as they come into view (or at once).
+ *  Phones also get CSS-only versions of the desktop motion (see "Phone motion" in index.css). */
 export function startLightReveals() {
   const els = document.querySelectorAll(".rv")
   if (reduced() || !("IntersectionObserver" in window)) {
@@ -97,6 +98,15 @@ export function startLightReveals() {
   els.forEach((el) => {
     const sib = [...el.parentElement.children].filter((c) => c.classList.contains("rv"))
     el.style.transitionDelay = sib.indexOf(el) * 80 + "ms"
+    io.observe(el)
+  })
+  // Light versions of the desktop motion (CSS does the moving): cut-outs pop on like
+  // stickers, topic chips drop in one after another with a small tilt.
+  document.querySelectorAll(".pop").forEach((el) => io.observe(el))
+  document.querySelectorAll(".chip").forEach((el, i, all) => {
+    const sib = [...el.parentElement.children]
+    el.style.setProperty("--ci", sib.indexOf(el))
+    el.style.setProperty("--cr", `${(((i * 37) % 17) - 8)}deg`)
     io.observe(el)
   })
   return () => io.disconnect()

@@ -186,6 +186,17 @@ async function screens(page) {
       .map((e) => `${e.tagName.toLowerCase()}.${String(e.className).split(" ")[0]}`)
   )
   if (clipped.length) fail(`phone: cut off at the right edge: ${[...new Set(clipped)].slice(0, 6).join(", ")}`)
+  // Phone motion: after scrolling through, every heading word and sticker has landed.
+  for (let y = 0; y < (await page.evaluate(() => document.body.scrollHeight)); y += 400) { await page.evaluate((v) => scrollTo(0, v), y); await wait(150) }
+  await wait(1800)
+  const unlanded = await page.evaluate(() => {
+    if (!document.documentElement.classList.contains("rv-on")) return ["phone motion never started"]
+    const bad = []
+    for (const w of document.querySelectorAll(".split .wd > span")) if (!["none", "0px"].includes(getComputedStyle(w).translate)) bad.push("word")
+    for (const p of document.querySelectorAll(".pop")) if (!["1", "none"].includes(getComputedStyle(p).scale)) bad.push("sticker")
+    return bad
+  })
+  if (unlanded.length) fail(`phone: ${unlanded.length} animated pieces never landed (${[...new Set(unlanded)].join(", ")})`)
   for (const lib of ["lenis", "gsap", "Magnet"])
     if (requests.some((r) => r.includes(lib))) fail(`phone: downloaded ${lib}, which is desktop-only`)
   await page.evaluate(() => scrollTo(0, 1400))
