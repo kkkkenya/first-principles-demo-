@@ -94,7 +94,20 @@ export function Team() {
         <ul className="team">
           {about.team.map((t, i) => (
             <li key={i} className={`rv${t.placeholder ? " ph" : ""}`}>
-              <span className="av pop" aria-hidden="true">{t.placeholder ? "?" : t.name[0]}</span>
+              <span className="avwrap pop" aria-hidden="true">
+                <svg className="av-ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" /></svg>
+                <span className="av"><span className="av-letter">{t.placeholder ? "?" : t.name[0]}</span></span>
+                {!t.placeholder && (
+                  // The subjects this tutor teaches circle them, staying upright as they go.
+                  <span className="av-orbit">
+                    {["compass", "magnet", "flask"].map((n, k) => (
+                      <span key={n} className="av-sat" style={{ "--a": `${k * 120}deg` }}>
+                        <span dangerouslySetInnerHTML={{ __html: ink(art[n](chemistry.shade)) }} />
+                      </span>
+                    ))}
+                  </span>
+                )}
+              </span>
               <h3>{t.name}</h3>
               <p>{t.subjects}</p>
               <small>{t.detail}</small>

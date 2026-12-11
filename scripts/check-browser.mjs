@@ -49,6 +49,20 @@ async function open(name, opts, at = url) {
   return { ctx, page, requests }
 }
 
+/** Card text lines (the glyphs, not padded boxes) that a perched instrument sits on. */
+function artOverlaps(page) {
+  return page.$$eval(".card", (cards) => cards.flatMap((c) => {
+    const art = c.querySelector(".card-art, .stuck-art")
+    if (!art) return []
+    const a = art.getBoundingClientRect()
+    return [...c.querySelectorAll(".who, h3, p")].filter((t) => {
+      const range = document.createRange()
+      range.selectNodeContents(t)
+      return [...range.getClientRects()].some((r) => r.left < a.right - 4 && r.right > a.left + 4 && r.top < a.bottom - 4 && r.bottom > a.top + 4)
+    }).map((t) => t.textContent.trim().slice(0, 24))
+  }))
+}
+
 /** Page length in screens; FAQ answers stay closed, as a visitor first sees them. */
 async function screens(page) {
   return page.evaluate(() => document.documentElement.scrollHeight / innerHeight)
@@ -97,6 +111,14 @@ async function screens(page) {
   for (const id of ["how", "programmes", "about", "questions"])
     if (!(await page.$(`#${id}`))) fail(`desktop: nav target #${id} missing`)
   const progs = await page.$$eval("#programmes .cards > li", (r) => r.length)
+  // Narrow laptops and tablets squeeze the three cards most, so check those widths too.
+  for (const w of [860, 960, 1060, 1280]) {
+    await page.setViewportSize({ width: w, height: 800 })
+    await wait(150)
+    const overlaps = await artOverlaps(page)
+    if (overlaps.length) fail(`desktop @${w}: card art overlaps text: ${overlaps.join(" | ")}`)
+  }
+  await page.setViewportSize({ width: 1280, height: 800 })
   if (progs !== 3) fail(`desktop: ${progs} programmes shown (expected 3)`)
 
   const hrefs = await page.$$eval('a[href^="https://wa.me/"]', (as) => as.map((a) => a.href))
@@ -159,6 +181,8 @@ async function screens(page) {
       .map((e) => e.textContent.trim().slice(0, 30))
   )
   if (tooSmall.length) fail(`phone: tap targets under 24px: ${tooSmall.join(" | ")}`)
+  const pOver = await artOverlaps(page)
+  if (pOver.length) fail(`phone: card art overlaps text: ${pOver.join(" | ")}`)
   if (shots) {
     await page.evaluate(() => scrollTo(0, 0))
     await page.screenshot({ path: path.join(shots, "phone-full.png"), fullPage: true })
@@ -190,6 +214,8 @@ for (const [name, sp] of Object.entries(subjectPages)) {
     if (n > MAX_SCREENS) fail(`${label}: page is ${n.toFixed(1)} screens long (max ${MAX_SCREENS})`)
     const h2 = await page.$eval("#topics-h", (h) => h.innerText.replace(/\s+/g, " ").trim())
     if (h2 !== `${name}, topic by topic.`) fail(`${label}: heading reads "${h2}" (word spaces lost?)`)
+    const sOver = await artOverlaps(page)
+    if (sOver.length) fail(`${label}: card art overlaps text: ${sOver.join(" | ")}`)
     const chips = await page.$$eval(".chip", (c) => c.length)
     const want = Object.values(sp.topics).flat().length
     if (chips !== want) fail(`${label}: ${chips} topics shown, expected ${want}`)

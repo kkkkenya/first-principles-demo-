@@ -118,6 +118,8 @@
 .card { position: relative; display: flex; flex-direction: column; gap: 6px; background: #fff; color: var(--color-ink); border-radius: 28px; padding: 30px; text-shadow: none; box-shadow: 0 18px 40px -24px rgb(40 30 70 / .45); transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
 .card:hover { transform: translateY(-6px) rotate(-.4deg); }
 .card-art { position: absolute; right: 22px; top: -46px; width: 86px; height: 120px; }
+/* Keep the perched instrument clear of the text: the first lines stop short of it. */
+.cards .card { padding-top: 86px; }
 .card-art svg { width: 100%; height: 100%; overflow: visible; }
 .card .who { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--sh); }
 .card h3 { margin: 0 0 4px; font-size: 26px; letter-spacing: -.02em; max-width: 13ch; line-height: 1.15; }
@@ -132,8 +134,25 @@
 
 .team { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .team li { text-align: center; }
-.av { display: grid; place-items: center; margin: 0 auto 18px; width: 150px; height: 150px; border-radius: 50%; background: #fff; color: var(--sh); font-size: 64px; font-weight: 700; text-shadow: none; }
-.team .ph .av { background: transparent; border: 3px dashed rgb(255 255 255 / .85); color: #fff; }
+.avwrap { --s: 150px; --o: 94px; position: relative; display: grid; place-items: center; width: calc(2 * var(--o) + 40px); height: calc(2 * var(--o) + 40px); margin: 0 auto 8px; }
+.av { display: grid; place-items: center; width: var(--s); height: var(--s); border-radius: 50%; background: #fff; color: var(--sh); font-size: 64px; font-weight: 700; text-shadow: none; box-shadow: 0 14px 30px -18px rgb(40 30 70 / .5); transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
+.team li:hover .av { transform: scale(1.05); }
+.team .ph .av { background: rgb(255 255 255 / .12); border: 3px dashed rgb(255 255 255 / .85); color: #fff; box-shadow: none; }
+.av-letter { display: inline-block; }
+.av-ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.av-ring circle { fill: none; stroke: rgb(255 255 255 / .7); stroke-width: 1.2; stroke-dasharray: 3 5; }
+.av-orbit { position: absolute; inset: 0; }
+.av-sat { position: absolute; left: 50%; top: 50%; width: 36px; height: 36px; margin: -18px 0 0 -18px; transform: rotate(var(--a)) translateX(var(--o)) rotate(calc(-1 * var(--a))); }
+.av-sat > span { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; background: #fff; box-shadow: 0 6px 14px -8px rgb(40 30 70 / .5); padding: 6px; }
+.av-sat svg { width: 100%; height: 100%; overflow: visible; }
+@media (prefers-reduced-motion: no-preference) {
+  .av-ring { animation: spin 40s linear infinite; }
+  .ph .av-ring { animation-duration: 24s; animation-direction: reverse; }
+  .av-orbit { animation: spin 16s linear infinite; }
+  .av-sat > span { animation: spin 16s linear infinite reverse; }
+  .ph .av-letter { animation: wonder 2.8s ease-in-out infinite; }
+}
+@keyframes wonder { 0%, 100% { transform: rotate(-10deg) translateY(0); } 50% { transform: rotate(10deg) translateY(-6px); } }
 .team h3 { margin: 0; font-size: 24px; }
 .team p { margin: 2px 0; font-weight: 600; }
 .team small { font-weight: 500; opacity: .9; }
@@ -285,8 +304,14 @@
   .step h3 { font-size: 17px; margin: 0; }
   .step p { font-size: 13px; }
   .cards { gap: 56px; }
+  .cards .card { padding-top: 30px; }
+  .cards .card .who, .cards .card h3 { padding-right: 96px; }
   .team { grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .av { width: 84px; height: 84px; font-size: 36px; margin-bottom: 10px; }
+  .avwrap { --s: 66px; --o: 42px; width: 100px; height: 100px; margin-bottom: 4px; }
+  .av { font-size: 28px; }
+  .team li { min-width: 0; }
+  .av-sat { width: 20px; height: 20px; margin: -10px 0 0 -10px; }
+  .av-sat > span { padding: 3px; }
   .team h3 { font-size: 16px; }
   .team p, .team small { font-size: 12px; }
   .deco { display: none; }
