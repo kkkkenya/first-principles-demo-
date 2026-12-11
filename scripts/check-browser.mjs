@@ -7,9 +7,19 @@ import { preview } from "vite"
 import { chromium } from "playwright-core"
 import { hero, messages } from "../src/content.js"
 
-const exe =
-  process.env.CHROMIUM_PATH ||
-  path.join(os.homedir(), "AppData/Local/ms-playwright/chromium-1254/chrome-win64/chrome.exe")
+// Any installed Playwright Chromium will do: newest full browser first, then the headless shell.
+function findChromium() {
+  if (process.env.CHROMIUM_PATH) return process.env.CHROMIUM_PATH
+  const root = path.join(os.homedir(), "AppData/Local/ms-playwright")
+  if (!fs.existsSync(root)) return undefined
+  const dirs = fs.readdirSync(root).sort().reverse()
+  const tries = [
+    ...dirs.filter((d) => /^chromium-\d+$/.test(d)).map((d) => path.join(root, d, "chrome-win64/chrome.exe")),
+    ...dirs.filter((d) => /^chromium_headless_shell-\d+$/.test(d)).map((d) => path.join(root, d, "chrome-headless-shell-win64/chrome-headless-shell.exe")),
+  ]
+  return tries.find((p) => fs.existsSync(p))
+}
+const exe = findChromium()
 const shots = process.env.SHOTS_DIR
 const MAX_SCREENS = 7 // the whole page must fit in 7 screens of scrolling
 const errors = []
@@ -18,7 +28,15 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms))
 
 const server = await preview({ preview: { port: 4174, strictPort: true }, logLevel: "silent" })
 const url = "http://localhost:4174/"
-const browser = await chromium.launch({ executablePath: fs.existsSync(exe) ? exe : undefined })
+// A full chrome.exe can fail to spawn on this machine; fall back to the headless shell.
+let browser
+try { browser = await chromium.launch({ executablePath: exe }) }
+catch {
+  const root = path.join(os.homedir(), "AppData/Local/ms-playwright")
+  const shell = fs.readdirSync(root).filter((d) => d.startsWith("chromium_headless_shell-")).sort().reverse()
+    .map((d) => path.join(root, d, "chrome-headless-shell-win64/chrome-headless-shell.exe")).find((p) => fs.existsSync(p))
+  browser = await chromium.launch({ executablePath: shell })
+}
 
 async function open(name, opts) {
   const ctx = await browser.newContext(opts)
@@ -45,7 +63,7 @@ async function screens(page) {
   const bg = await page.evaluate(() =>
     [document.body, document.documentElement].map((e) => getComputedStyle(e).backgroundColor).find((c) => c !== "rgba(0, 0, 0, 0)")
   )
-  if (bg !== "rgb(255, 255, 255)") fail(`desktop: page is not white (${bg})`)
+  if (bg !== "rgb(199, 182, 230)") fail(`desktop: page background is ${bg} (should be the Maths lilac)`)
   const n = await screens(page)
   if (n > MAX_SCREENS) fail(`desktop: page is ${n.toFixed(1)} screens long (max ${MAX_SCREENS})`)
   // Bare minimum: no worked examples, figures or equations.
@@ -53,10 +71,28 @@ async function screens(page) {
   if (extras) fail(`desktop: ${extras} example/figure elements still on the page`)
   for (const lib of ["Magnet", "lenis"]) if (!requests.some((r) => r.includes(lib))) fail(`desktop: ${lib} never loaded`)
   const finalColor = await page.$eval("#final-h", (e) => getComputedStyle(e).color)
-  if (finalColor !== "rgb(27, 27, 27)") fail(`desktop: final heading colour ${finalColor} (should be ink)`)
+  if (finalColor !== "rgb(255, 255, 255)") fail(`desktop: final heading colour ${finalColor} (should be white)`)
+  // Every section heading must have actually revealed (GSAP sets opacity 0 until it scrolls in).
+  for (let y = 0; y < (await page.evaluate(() => document.body.scrollHeight)); y += 500) {
+    await page.mouse.wheel(0, 500)
+    await wait(120)
+  }
+  await wait(1200)
+  const hidden = await page.$$eval(".rv", (els) => els.filter((e) => Number(getComputedStyle(e).opacity) < 0.95).length)
+  if (hidden) fail(`desktop: ${hidden} elements never revealed after scrolling`)
+  // The subject slider moves on: Next shows Physics, and the tab follows.
+  await page.evaluate(() => scrollTo(0, 0))
+  await wait(400)
+  const before = await page.$eval('[role="tab"][aria-selected="true"]', (t) => t.textContent)
+  await page.getByRole("button", { name: "Next subject" }).click()
+  await wait(1400)
+  const after = await page.$eval('[role="tab"][aria-selected="true"]', (t) => t.textContent)
+  if (before === after) fail(`desktop: Next subject did not change the slide (${before})`)
+  const shown = await page.$$eval(".slide.cur", (s) => s.map((x) => x.getAttribute("aria-label")))
+  if (shown.length !== 1 || shown[0] !== after) fail(`desktop: visible slide ${shown} does not match tab ${after}`)
   for (const id of ["how", "programmes", "about", "questions"])
     if (!(await page.$(`#${id}`))) fail(`desktop: nav target #${id} missing`)
-  const progs = await page.$$eval("#programmes > ul > li", (r) => r.length)
+  const progs = await page.$$eval("#programmes .cards > li", (r) => r.length)
   if (progs !== 3) fail(`desktop: ${progs} programmes shown (expected 3)`)
 
   const hrefs = await page.$$eval('a[href^="https://wa.me/"]', (as) => as.map((a) => a.href))
@@ -97,7 +133,8 @@ async function screens(page) {
   // .page clips horizontal overflow, so scrollWidth can't see it: measure every element.
   const clipped = await page.$$eval(".page *", (els) =>
     els
-      .filter((e) => !(e instanceof SVGElement) && e.getClientRects().length && getComputedStyle(e).position !== "fixed")
+      // The hero stage clips its own oversized artwork on purpose.
+      .filter((e) => !(e instanceof SVGElement) && !e.closest(".stage") && e.getClientRects().length && getComputedStyle(e).position !== "fixed")
       .filter((e) => e.getBoundingClientRect().right > innerWidth + 1)
       .map((e) => `${e.tagName.toLowerCase()}.${String(e.className).split(" ")[0]}`)
   )
@@ -106,7 +143,7 @@ async function screens(page) {
     if (requests.some((r) => r.includes(lib))) fail(`phone: downloaded ${lib}, which is desktop-only`)
   await page.evaluate(() => scrollTo(0, 1400))
   await wait(600)
-  const bar = await page.$eval("div.fixed a", (a) => {
+  const bar = await page.$eval(".mbar a", (a) => {
     const r = a.getBoundingClientRect()
     return Number(getComputedStyle(a.parentElement).opacity) > 0.9 && r.bottom <= innerHeight
   })

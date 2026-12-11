@@ -23,31 +23,25 @@ export const brand = {
   area: "anywhere along Thika Road",
 }
 
+// The h1 sits top left of the hero; the giant subject word behind it is decoration.
 export const hero = {
-  headlineStart: "Maths, Physics and Chemistry that still make sense when the question",
-  headlineEnd: "looks unfamiliar.",
-  sub: "One-to-one tutoring for Form 3–4 and Grades 10–11, along Thika Road or online. Your child learns why each method works, so new kinds of question don't throw them.",
-  cta: "Book a free 30-minute diagnostic",
-  ctaNote: "On WhatsApp. Online, no commitment.",
-  credential: "Taught by a team of three, led by Gregory, a KU Mechanical Engineering student with an A at KCSE in every subject he teaches.",
-  urgency: "Form 3 now? Your child sits the 2027 KCSE, the last one under 8-4-4.",
+  headlineStart: "One-to-one Maths, Physics and Chemistry",
+  headlineEnd: "for Form 3–4 and Grade 10–11.",
+  cta: "Book a free diagnostic",
+  price: "KES 1,500",
+  priceNote: "an online hour, one to one",
 }
 
-export const twoWays = {
-  heading: "Two ways to revise for the same exam",
-  copier: {
-    name: "Learning by copying",
-    body: "Learn the question types from past papers and match each one to its formula. It's fast, until a question is worded differently. Then it's guesswork.",
-  },
-  rebuilder: {
-    name: "Learning from first principles",
-    body: "Learn the few facts each topic rests on and build the method from them until it's quick. When the question changes, the method still works.",
-  },
-  close: "The difference shows when a question looks new, and KCSE always has a few of those.",
-}
+// One slide per subject. bg floods the screen; shade colours the cut-outs.
+export const subjects = [
+  { name: "Maths", bg: "#C7B6E6", shade: "#9a83cf", line: "Algebra, geometry and calculus, rebuilt from the few rules they rest on." },
+  { name: "Physics", bg: "#9ED2BC", shade: "#5ea787", line: "Motion, forces, electricity and waves, from what you can actually measure." },
+  { name: "Chemistry", bg: "#F3B49E", shade: "#d9805f", line: "Moles, bonding and reactions, worked out from the particles up." },
+]
 
 export const how = {
-  heading: "How it works",
+  kicker: "How it works",
+  heading: "Four steps, for every topic.",
   steps: [
     { title: "Find the real question", body: "Work out what kind of problem it is before reaching for a formula." },
     { title: "Go back to what's true", body: "Name the one fact the answer rests on, and rebuild the method from it." },
@@ -57,15 +51,16 @@ export const how = {
 }
 
 export const programmes = {
-  heading: "Programmes and prices",
+  kicker: "Programmes",
+  heading: "Start where your child is.",
   capacity: "6 one-on-one places for Term 1, 2027.",
-  fit: "Best for students scoring C+ or above in Maths who will put in 2 hours of their own work a week. Not for last-week cramming.",
   items: [
     {
       id: "kcse",
       name: "KCSE 2027",
       who: "Form 3 now",
-      body: "One-to-one Maths, Physics and Chemistry until the exam, around the school timetable.",
+      art: "compass",
+      body: "Maths, Physics and Chemistry until the exam, around the school timetable. The 2027 KCSE is the last under 8-4-4.",
       prices: [
         { label: "Online, 60 minutes", price: "KES 1,500" },
         { label: "Monthly plan: 8 online sessions", price: "KES 11,000" },
@@ -78,6 +73,7 @@ export const programmes = {
       id: "bridge",
       name: "Engineering & Science Bridge",
       who: "Just finished KCSE",
+      art: "magnet",
       body: "Calculus and mechanics before first year. Online, groups of 4 to 6, two evenings a week for 8 weeks.",
       prices: [
         { label: "Full programme", price: "KES 14,000" },
@@ -91,7 +87,8 @@ export const programmes = {
       id: "senior",
       name: "Senior School STEM",
       who: "Grade 10–11",
-      body: "One-to-one Core Mathematics, Physics and Chemistry, following your school's scheme of work.",
+      art: "flask",
+      body: "Core Mathematics, Physics and Chemistry, one to one, following your school's scheme of work.",
       prices: [
         { label: "Online, 60 minutes", price: "KES 1,500" },
         { label: "In person, 2 hours", price: "KES 3,000" },
@@ -102,22 +99,19 @@ export const programmes = {
   ],
 }
 
-export const diagnostic = {
-  heading: "Start with a free diagnostic",
-  body: "Thirty minutes online. Your child works through a few questions with a tutor, and you get a short written note: what's solid, where the reasoning breaks, and a plan. It's yours whether or not you continue.",
-  student: "Are you a student? Message us yourself and add a parent to the chat.",
-  sample: {
-    title: "Diagnostic note",
-    rows: [
-      { k: "Student", v: "Form 3, Physics" },
-      { k: "Solid", v: "Substitutes into formulas accurately. Working is neat and easy to follow." },
-      { k: "Gap", v: "Treats the equations of motion as separate facts to memorise. Stuck when a question gives distance but not time." },
-      { k: "Plan", v: "3 sessions rebuilding motion from v\u00a0=\u00a0u\u00a0+\u00a0at, then mixed past-paper questions under time." },
-    ],
-  },
+export const about = {
+  kicker: "Who's teaching",
+  heading: "Three tutors. An A at KCSE in every subject they teach.",
+  // PLACEHOLDER: tutors 2 and 3 are not confirmed yet. Replace name and subjects,
+  // then drop `placeholder: true`. check-content.mjs warns while any placeholder is left.
+  team: [
+    { name: "Gregory", subjects: "Maths, Physics, Chemistry", detail: "Founder · Mechanical Engineering, Kenyatta University" },
+    { name: "Tutor name", subjects: "Subjects to confirm", detail: "Photo and details to come", placeholder: true },
+    { name: "Tutor name", subjects: "Subjects to confirm", detail: "Photo and details to come", placeholder: true },
+  ],
 }
 
-// Shown inside the questions list, under "How do sessions run?".
+// Shown first in the questions list.
 export const safety = {
   heading: "How do sessions run?",
   items: [
@@ -129,20 +123,6 @@ export const safety = {
     "Pay by M-Pesa, per session or at the start of a monthly plan.",
     "Every month, parents get a short written update on progress.",
   ],
-}
-
-export const about = {
-  heading: "Who's teaching",
-  lead: "Three tutors. Each one teaches only the subjects they scored an A in at KCSE.",
-  // PLACEHOLDER: tutors 2 and 3 are not confirmed yet. Replace name and subjects,
-  // then drop `placeholder: true`. check-content.mjs warns while any placeholder is left.
-  team: [
-    { name: "Gregory", subjects: "Maths, Physics, Chemistry", detail: "Founder. Mechanical Engineering, Kenyatta University." },
-    { name: "Tutor name", subjects: "Subjects to confirm", detail: "Degree and university to confirm.", placeholder: true },
-    { name: "Tutor name", subjects: "Subjects to confirm", detail: "Degree and university to confirm.", placeholder: true },
-  ],
-  story:
-    "Gregory sat KCSE at a day school whose funding was cut in his final year. Only the Form Fours were left in the compound, with too few teachers to go round. With no one to copy from, he rebuilt each topic from what was true, and came out with an A in Maths, Physics and Chemistry. That's the method the whole team teaches.",
 }
 
 export const faqs = [
@@ -159,6 +139,14 @@ export const faqs = [
     a: "Eight 60-minute online sessions, short questions answered on WhatsApp between sessions (with the parent in the chat), and a written progress update.",
   },
 ]
+
+export const diagnostic = {
+  ghost: "Begin",
+  heading: "Start with a free 30-minute diagnostic.",
+  body: "Your child works through a few questions with a tutor. You get a short written note on what's solid, where the reasoning breaks, and a plan. It's yours whether or not you continue.",
+  cta: "Book on WhatsApp",
+  student: "Are you a student? Message us yourself and add a parent to the chat.",
+}
 
 export const privacy = [
   "First Principles is run by Gregory Kimemiah in Nairobi, who is responsible for your data under Kenya's Data Protection Act, 2019.",

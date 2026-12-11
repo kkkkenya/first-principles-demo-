@@ -1,16 +1,15 @@
 import { useEffect, useState } from "react"
-import { desktopMotion, startSmoothScroll } from "./lib/motion.js"
-import { Header, Hero } from "./components/Hero.jsx"
-import { TwoWays, How } from "./components/Method.jsx"
-import { Programmes, About, Questions, Diagnostic, Footer, PrivacyDialog, MobileBar } from "./components/Offer.jsx"
+import { desktopMotion, startDesktopMotion, startLightReveals } from "./lib/motion.js"
+import { Hero } from "./components/Hero.jsx"
+import { How, Programmes, Team, Questions, Final, PrivacyDialog, MobileBar } from "./components/Sections.jsx"
 
-/** Smooth scroll on desktop with a mouse or trackpad. Phones keep native touch scrolling. */
-function useSmoothScroll() {
+/** Desktop with a mouse: Lenis + GSAP ScrollTrigger. Phones and reduced motion: light reveals. */
+function useMotion() {
   useEffect(() => {
-    if (!desktopMotion()) return
+    if (!desktopMotion()) return startLightReveals()
     let stop
     let cancelled = false
-    startSmoothScroll().then((s) => (cancelled ? s() : (stop = s)))
+    startDesktopMotion().then((s) => (cancelled ? s() : (stop = s)))
     return () => {
       cancelled = true
       stop?.()
@@ -20,21 +19,18 @@ function useSmoothScroll() {
 
 export default function App() {
   const [privacyOpen, setPrivacyOpen] = useState(false)
-  useSmoothScroll()
+  useMotion()
 
   return (
-    <div id="top" className="page overflow-x-clip">
-      <Header />
+    <div className="page">
+      <Hero />
       <main>
-        <Hero />
-        <TwoWays />
         <How />
         <Programmes />
-        <About />
+        <Team />
         <Questions />
-        <Diagnostic />
+        <Final onPrivacy={() => setPrivacyOpen(true)} />
       </main>
-      <Footer onPrivacy={() => setPrivacyOpen(true)} />
       <PrivacyDialog open={privacyOpen} onClose={() => setPrivacyOpen(false)} />
       <MobileBar />
     </div>
