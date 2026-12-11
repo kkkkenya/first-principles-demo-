@@ -116,10 +116,21 @@ async function screens(page) {
     const shown = () => page.$$eval(".tutor-card", (cs) => cs.filter((c) => getComputedStyle(c).visibility === "visible").map((c) => c.querySelector("h3").textContent))
     const first = await shown()
     if (first.length !== 1) fail(`desktop: ${first.length} tutor cards visible at once (should be 1)`)
+    const showing = () => page.$$eval(".tutor-card", (cs) => cs.findIndex((c) => c.classList.contains("on")))
+    const nT = await page.$$eval(".tutor-card", (cs) => cs.length)
+    await page.locator("#about").scrollIntoViewIfNeeded()
+    await page.mouse.move(5, 5) // pointer off the carousel, so it plays
+    const t0 = await showing()
+    await wait(5200)
+    const t1 = await showing()
+    if (nT > 1 && t1 !== (t0 + 1) % nT) fail(`desktop: tutors did not move on by themselves (${t0} -> ${t1})`)
     await page.locator(".tutor-pick button").nth(1).click()
     await wait(900)
-    const second = await page.$$eval(".tutor-card", (cs) => cs.findIndex((c) => getComputedStyle(c).visibility === "visible"))
-    if (second !== 1) fail(`desktop: clicking the second tutor showed card ${second}`)
+    if ((await showing()) !== 1) fail(`desktop: clicking the second tutor showed card ${await showing()}`)
+    // Next from the last tutor loops back to the first.
+    await page.locator(".tutor-pick button").nth(nT - 1).click()
+    await page.getByRole("button", { name: "Next tutor" }).click()
+    if ((await showing()) !== 0) fail("desktop: tutors don't loop from the last back to the first")
     if (!(await page.$(".goal"))) fail("desktop: the four steps have no end goal")
   }
   for (const w of [860, 960, 1060, 1280]) {

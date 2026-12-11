@@ -46,9 +46,16 @@ for (const v of JSON.stringify(c).match(/==[^=]*==/g) || []) if (v.length < 6) f
 for (const must of ["under 18", "shared room", "Good Conduct", "24 hours", "M-Pesa"])
   if (!c.safety.items.some((s) => s.includes(must))) fail(`safety block missing: ${must}`)
 
+// 8. Tutors: any number, each with the fields the card shows; photos must exist.
+if (!c.about.team.length) fail("no tutors listed")
+for (const [i, t] of c.about.team.entries()) {
+  for (const k of ["name", "subjects", "bio", "detail"]) if (!t[k]) fail(`tutor ${i + 1} has no ${k}`)
+  if (t.photo && !fs.existsSync(`public/tutors/${t.photo}`)) fail(`tutor ${t.name}: photo public/tutors/${t.photo} not found`)
+}
+if (/\b(Two|Three|Four|Five) tutors\b/.test(c.about.heading)) fail("tutor heading counts tutors; it must not, so tutors can be added freely")
+
 if (errors.length) { console.error("CONTENT CHECK FAILED\n- " + errors.join("\n- ")); process.exit(1) }
 // Placeholders are allowed for now, but say so every run so they don't ship unnoticed.
 const placeholders = c.about.team.filter((t) => t.placeholder).length
 if (placeholders) console.warn(`content check: WARNING ${placeholders} team member(s) are still placeholders`)
-if (c.about.team.length !== 3) fail(`team should have 3 tutors, has ${c.about.team.length}`)
-console.log("content check: ok (9 rules)")
+console.log("content check: ok (10 rules)")

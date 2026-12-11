@@ -88,48 +88,68 @@ export function Programmes() {
   )
 }
 
-/** One tutor at a time: the card pops up with their full note, then hands over to the next. */
+const TUTOR_MS = 4200 // time on each tutor before the carousel moves on
+
+function Avatar({ t, className = "av" }) {
+  return (
+    <span className={className}>
+      {t.photo ? <img src={`${import.meta.env.BASE_URL}tutors/${t.photo}`} alt="" loading="lazy" /> : <span className="av-letter">{t.placeholder ? "?" : t.name[0]}</span>}
+    </span>
+  )
+}
+
+/** Tutors loop one at a time, like the subjects: any number of them, straight from content.js. */
 export function Team() {
+  const team = about.team
+  const n = team.length
   const [cur, setCur] = useState(0)
-  const [paused, setPaused] = useState(false)
+  const [prev, setPrev] = useState(-1)
+  const [dir, setDir] = useState(1)
+  const [hold, setHold] = useState(false) // pointer over the carousel
+  const [tick, setTick] = useState(0) // restarts the timer after any move
+  const [seen, setSeen] = useState(false)
   const root = useRef(null)
-  const n = about.team.length
+  const pick = useRef(null)
+
+  const go = (to, d) => {
+    const next = ((to % n) + n) % n
+    if (next === cur) return
+    setPrev(cur); setDir(d); setCur(next); setTick((k) => k + 1)
+  }
   useEffect(() => {
-    if (paused || matchMedia("(prefers-reduced-motion: reduce)").matches) return
-    let seen = false, id
-    const io = new IntersectionObserver(([e]) => {
-      seen = e.isIntersecting
-      clearInterval(id)
-      if (seen) id = setInterval(() => setCur((c) => (c + 1) % n), 6500)
-    }, { threshold: 0.4 })
+    const io = new IntersectionObserver(([e]) => setSeen(e.isIntersecting), { threshold: 0.35 })
     io.observe(root.current)
-    return () => { io.disconnect(); clearInterval(id) }
-  }, [paused, n])
+    return () => io.disconnect()
+  }, [])
+  const auto = n > 1 && seen && !hold && !matchMedia("(prefers-reduced-motion: reduce)").matches
+  useEffect(() => {
+    if (!auto) return
+    const id = setTimeout(() => go(cur + 1, 1), TUTOR_MS)
+    return () => clearTimeout(id)
+  }, [auto, cur, tick])
+  // keep the current avatar in view when the list is longer than the screen
+  useEffect(() => {
+    const strip = pick.current, b = strip?.children[cur]
+    if (b) strip.scrollTo({ left: b.offsetLeft - strip.clientWidth / 2 + b.clientWidth / 2, behavior: "smooth" })
+  }, [cur])
+
   return (
     <section id="about" ref={root} className="sec" style={tone(chemistry)} aria-labelledby="about-h">
       <Deco name="atom" shade={chemistry.shade} style={{ right: "5%", top: "14%", width: 130 }} />
       <div className="wrap">
         <p className="kick rv">{about.kicker}</p>
         <h2 id="about-h" className="rv split"><Words text={about.heading} /></h2>
-        <div className="tutors rv" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)}>
-          <div className="tutor-pick" role="tablist" aria-label="Tutors">
-            {about.team.map((p, i) => (
-              <button key={i} type="button" role="tab" id={`tutor-tab-${i}`} aria-selected={i === cur} aria-controls={`tutor-card-${i}`}
-                className={`${i === cur ? "here" : ""}${p.placeholder ? " ph" : ""}`} onClick={() => { setCur(i); setPaused(true) }}>
-                <span className="mini" aria-hidden="true">{p.placeholder ? "?" : p.name[0]}</span>
-                <span className="pick-name">{p.placeholder ? `Tutor ${i + 1}` : p.name}</span>
-                {i === cur && !paused && <i className="pick-bar" key={cur} aria-hidden="true" />}
-              </button>
-            ))}
-          </div>
+        <div className="tutors rv" style={{ "--dir": dir }} aria-roledescription="carousel" aria-label="Tutors"
+          onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}
+          onKeyDown={(e) => { if (e.key === "ArrowRight") go(cur + 1, 1); if (e.key === "ArrowLeft") go(cur - 1, -1) }}>
           {/* All cards share one grid cell, so the section keeps the tallest card's height and never jumps. */}
-          <div className="tutor-stack">
-            {about.team.map((t, i) => (
+          <div className="tutor-stack" aria-live={auto ? "off" : "polite"}>
+            {team.map((t, i) => (
               <article key={i} id={`tutor-card-${i}`} role="tabpanel" aria-labelledby={`tutor-tab-${i}`} aria-hidden={i !== cur}
-                className={`tutor-card${i === cur ? " on" : ""}${t.placeholder ? " ph" : ""}`}>
+                className={`tutor-card${i === cur ? " on" : i === prev ? " out" : ""}${t.placeholder ? " ph" : ""}`}>
                 <span className="avwrap" aria-hidden="true">
                   <svg className="av-ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" /></svg>
-                  <span className="av"><span className="av-letter">{t.placeholder ? "?" : t.name[0]}</span></span>
+                  <Avatar t={t} />
                 </span>
                 <div className="tutor-note">
                   <h3>{t.name}</h3>
@@ -140,6 +160,23 @@ export function Team() {
               </article>
             ))}
           </div>
+          {n > 1 && (
+            <div className="tutor-nav">
+              <button type="button" className="tnav" aria-label="Previous tutor" onClick={() => go(cur - 1, -1)}>←</button>
+              <div className="tutor-pick" role="tablist" aria-label="Choose a tutor" ref={pick}>
+                {team.map((t, i) => (
+                  <button key={i} type="button" role="tab" id={`tutor-tab-${i}`} aria-selected={i === cur} aria-controls={`tutor-card-${i}`}
+                    aria-label={t.placeholder ? `Tutor ${i + 1}, to be confirmed` : t.name}
+                    className={`${i === cur ? "here" : ""}${t.placeholder ? " ph" : ""}`} onClick={() => go(i, i > cur ? 1 : -1)}>
+                    <Avatar t={t} className="mini" />
+                    {i === cur && auto && <i className="pick-bar" key={`${cur}-${tick}`} aria-hidden="true" />}
+                  </button>
+                ))}
+              </div>
+              <span className="tutor-count" aria-hidden="true">{cur + 1} / {n}</span>
+              <button type="button" className="tnav" aria-label="Next tutor" onClick={() => go(cur + 1, 1)}>→</button>
+            </div>
+          )}
         </div>
       </div>
     </section>

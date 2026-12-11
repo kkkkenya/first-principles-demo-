@@ -108,16 +108,35 @@ export const programmes = {
 
 export const about = {
   kicker: "Who's teaching",
-  heading: "Three tutors. An A at KCSE in every subject they teach.",
-  // PLACEHOLDER: tutors 2 and 3 are not confirmed yet. Replace name and subjects,
-  // then drop `placeholder: true`. check-content.mjs warns while any placeholder is left.
+  heading: "Our tutors. An A at KCSE in every subject they teach.",
+  // The tutor carousel loops through this list, however long it is. To add a tutor, copy
+  // an entry and fill it in; to remove one, delete it. Nothing else on the site changes.
+  //   name, subjects, bio (2–3 sentences), detail (one short line)
+  //   photo (optional): put the image in public/tutors/ and give its file name, e.g. "jane.jpg".
+  //   Without a photo the card shows the first letter of the name.
+  // PLACEHOLDER: the entries with `placeholder: true` are not confirmed yet. Replace them, or
+  // delete them. check-content.mjs warns while any placeholder is left.
   team: [
-    { name: "Gregory", subjects: "Maths, Physics, Chemistry", detail: "Founder · Mechanical Engineering, Kenyatta University",
-      bio: "Gregory started First Principles to teach Maths, Physics and Chemistry starting from why each method works. He studies Mechanical Engineering at Kenyatta University, where the Form 3–4 maths and physics come up every week. Sessions start from what your child already knows and build up from there." },
-    { name: "Tutor name", subjects: "Subjects to confirm", detail: "Photo and details to come", placeholder: true,
-      bio: "A second tutor, including Biology, joins once confirmed. Their name, subjects and a short note will go here." },
-    { name: "Tutor name", subjects: "Subjects to confirm", detail: "Photo and details to come", placeholder: true,
-      bio: "A third tutor joins once confirmed. Their name, subjects and a short note will go here." },
+    {
+      name: "Gregory",
+      subjects: "Maths, Physics, Chemistry, Biology",
+      bio: "Gregory started First Principles to teach Maths and the sciences starting from why each method works. He studies Mechanical Engineering at Kenyatta University, where the Form 3–4 maths and physics come up every week. Sessions start from what your child already knows and build up from there.",
+      detail: "Founder · Mechanical Engineering, Kenyatta University",
+    },
+    {
+      name: "Tutor name",
+      subjects: "Subjects to confirm",
+      bio: "A second tutor joins once confirmed. Their name, subjects and a short note will go here.",
+      detail: "Photo and details to come",
+      placeholder: true,
+    },
+    {
+      name: "Tutor name",
+      subjects: "Subjects to confirm",
+      bio: "A third tutor joins once confirmed. Their name, subjects and a short note will go here.",
+      detail: "Photo and details to come",
+      placeholder: true,
+    },
   ],
 }
 
