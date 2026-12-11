@@ -33,7 +33,7 @@ export const hero = {
   headlineEnd: "for Form 3–4 and Grade 10–11.",
   cta: "Book a free diagnostic",
   price: "KES 1,500",
-  priceNote: "an online hour, one to one",
+  priceNote: "per online hour, one to one",
 }
 
 // One slide per subject. bg floods the screen; shade colours the cut-outs.
@@ -67,7 +67,7 @@ export const programmes = {
       name: "KCSE 2027",
       who: "Form 3 now",
       art: "compass",
-      body: "Maths, Physics, Chemistry and Biology until the exam, around the school timetable. The 2027 KCSE is the last under 8-4-4.",
+      body: "All four STEM subjects up to the exam, fitted around the school timetable. The 2027 KCSE is the last under 8-4-4.",
       prices: [
         { label: "Online, 60 minutes", price: "KES 1,500" },
         { label: "Monthly plan: 8 online sessions", price: "KES 11,000" },
@@ -81,7 +81,7 @@ export const programmes = {
       name: "University Bridge",
       who: "Just finished KCSE",
       art: "magnet",
-      body: "The maths and science first year builds on, for engineering, medicine or any science degree. Online, groups of 4 to 6, two evenings a week for 8 weeks.",
+      body: "A head start on first-year STEM at university, whether the plan is engineering, medicine or another science degree. Online, in groups of 4 to 6, two evenings a week for 8 weeks.",
       prices: [
         { label: "Full programme", price: "KES 14,000" },
         { label: "If booked before KCSE results", price: "KES 12,000" },
@@ -120,7 +120,7 @@ export const about = {
     {
       name: "Gregory",
       subjects: "Maths, Physics, Chemistry, Biology",
-      bio: "Gregory started First Principles to teach Maths and the sciences starting from why each method works. He studies Mechanical Engineering at Kenyatta University, where the Form 3–4 maths and physics come up every week. Sessions start from what your child already knows and build up from there.",
+      bio: "Gregory started First Principles to teach maths and science from why each method works. He studies Mechanical Engineering at Kenyatta University and uses Form 3–4 maths and physics every week. Sessions start from what your child already knows and build from there.",
       detail: "Founder · Mechanical Engineering, Kenyatta University",
     },
     {
@@ -157,11 +157,11 @@ export const safety = {
 export const faqs = [
   {
     q: "Are the tutors certified teachers?",
-    a: "No. Each tutor sat KCSE recently and scored an A in every subject they teach. The free diagnostic lets you judge for yourself.",
+    a: "No. Each tutor sat KCSE recently and got an A in every subject they teach. The free diagnostic is the easiest way to judge for yourself.",
   },
   {
     q: "Where do in-person sessions happen?",
-    a: "At your home, anywhere along Thika Road. Online sessions work anywhere in Kenya.",
+    a: "At your home, anywhere along Thika Road. Online sessions work from anywhere in Kenya.",
   },
   {
     q: "What does the monthly plan include?",
@@ -172,7 +172,7 @@ export const faqs = [
 export const diagnostic = {
   ghost: "Begin",
   heading: "Start with a free 30-minute diagnostic.",
-  body: "No payment and no sign-up. One WhatsApp message books it.",
+  body: "Nothing to pay and nothing to sign up for. One WhatsApp message books it.",
   facts: ["Free", "30 minutes", "Online or at home"],
   steps: [
     { title: "Send one message", body: "It's already written. Fill in the form or grade, the subject and where you'd like to meet." },
@@ -190,7 +190,7 @@ export const diagnostic = {
 }
 
 export const footer = {
-  blurb: "One-to-one Maths, Physics, Chemistry and Biology for Form 3–4 and Grade 10–11.",
+  blurb: "One-to-one STEM tutoring for Form 3–4 and Grade 10–11.",
   top: "Back to top",
 }
 
