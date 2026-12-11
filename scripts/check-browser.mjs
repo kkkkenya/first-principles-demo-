@@ -5,7 +5,7 @@ import os from "node:os"
 import path from "node:path"
 import { preview } from "vite"
 import { chromium } from "playwright-core"
-import { hero, messages, subjectPages } from "../src/content.js"
+import { hero, messages, subjectPages, diagnostic } from "../src/content.js"
 
 // Any installed Playwright Chromium will do: newest full browser first, then the headless shell.
 function findChromium() {
@@ -239,6 +239,46 @@ for (const [name, sp] of Object.entries(subjectPages)) {
     if (shots) await page.screenshot({ path: path.join(shots, `${sp.slug}-${tag}.png`), fullPage: true })
     await ctx.close()
   }
+}
+// ---------- /book/: how the diagnostic works ----------
+for (const [tag, opts] of [["desktop", { viewport: { width: 1280, height: 800 } }], ["phone", { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }]]) {
+  const label = `book ${tag}`
+  const { ctx, page, requests } = await open(label, opts, `${url}book/`)
+  await wait(1500)
+  const h1 = (await page.locator("h1").innerText()).replace(/\s+/g, " ").trim()
+  if (h1 !== diagnostic.pageTitle) fail(`${label}: h1 is "${h1}"`)
+  const n = await screens(page)
+  if (n > MAX_SCREENS) fail(`${label}: page is ${n.toFixed(1)} screens long (max ${MAX_SCREENS})`)
+  if ((await page.$$eval(".book-steps > li", (l) => l.length)) !== diagnostic.steps.length) fail(`${label}: booking steps missing`)
+  const bubble = await page.$eval(".bubble", (b) => b.textContent)
+  if (bubble !== messages.diagnostic) fail(`${label}: chat preview doesn't match the message the button sends`)
+  for (const h of await page.$$eval('a[href^="https://wa.me/"]', (as) => as.map((a) => a.href))) {
+    const text = decodeURIComponent(new URL(h).searchParams.get("text") || "")
+    if (!known.has(text)) fail(`${label}: WhatsApp link with unknown message: ${text.slice(0, 40)}`)
+  }
+  if ((await page.$$eval(".subject-tiles a", (a) => a.length)) !== 3) fail(`${label}: subject tiles missing`)
+  if (tag === "phone") {
+    for (const lib of ["lenis", "gsap", "Magnet"]) if (requests.some((r) => r.includes(lib))) fail(`${label}: downloaded ${lib}`)
+    const clipped = await page.$$eval(".page *", (els) =>
+      els.filter((e) => !(e instanceof SVGElement) && e.getClientRects().length && getComputedStyle(e).position !== "fixed")
+        .filter((e) => e.getBoundingClientRect().right > innerWidth + 1).map((e) => `${e.tagName.toLowerCase()}.${String(e.className).split(" ")[0]}`))
+    if (clipped.length) fail(`${label}: cut off at the right edge: ${[...new Set(clipped)].slice(0, 6).join(", ")}`)
+  } else {
+    for (let y = 0; y < (await page.evaluate(() => document.body.scrollHeight)); y += 500) { await page.mouse.wheel(0, 500); await wait(120) }
+    await wait(1500)
+    const hidden = await page.$$eval(".rv, .pop", (els) => els.filter((e) => Number(getComputedStyle(e).opacity) < 0.95 || getComputedStyle(e).transform === "matrix(0, 0, 0, 0, 0, 0)").length)
+    if (hidden) fail(`${label}: ${hidden} elements never revealed after scrolling`)
+  }
+  if (shots) await page.screenshot({ path: path.join(shots, `book-${tag}.png`), fullPage: true })
+  await ctx.close()
+}
+// The home booking section links to /book/.
+{
+  const { ctx, page } = await open("more", { viewport: { width: 1280, height: 800 } })
+  await page.locator(".more").scrollIntoViewIfNeeded()
+  await page.locator(".more").click()
+  await page.waitForURL(/\/book\/$/, { timeout: 5000 }).catch(() => fail(`more: did not reach /book/ (at ${page.url()})`))
+  await ctx.close()
 }
 // Explore link on the home page leads to the subject page.
 {

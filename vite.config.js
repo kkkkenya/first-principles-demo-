@@ -8,7 +8,7 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   build: {
     rollupOptions: {
-      input: Object.fromEntries(["index", "maths", "physics", "chemistry"].map((n) =>
+      input: Object.fromEntries(["index", "maths", "physics", "chemistry", "book"].map((n) =>
         [n, path.resolve(import.meta.dirname, n === "index" ? "index.html" : `${n}/index.html`)])),
     },
   },

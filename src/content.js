@@ -108,9 +108,12 @@ export const about = {
   // PLACEHOLDER: tutors 2 and 3 are not confirmed yet. Replace name and subjects,
   // then drop `placeholder: true`. check-content.mjs warns while any placeholder is left.
   team: [
-    { name: "Gregory", subjects: "Maths, Physics, Chemistry", detail: "Founder · Mechanical Engineering, Kenyatta University" },
-    { name: "Tutor name", subjects: "Subjects to confirm", detail: "Photo and details to come", placeholder: true },
-    { name: "Tutor name", subjects: "Subjects to confirm", detail: "Photo and details to come", placeholder: true },
+    { name: "Gregory", subjects: "Maths, Physics, Chemistry", detail: "Founder · Mechanical Engineering, Kenyatta University",
+      bio: "Uses this maths and physics every week in engineering classes, and teaches each topic from the idea up." },
+    { name: "Tutor name", subjects: "Subjects to confirm", detail: "Photo and details to come", placeholder: true,
+      bio: "A second tutor joins here once confirmed, with their subjects and a short note." },
+    { name: "Tutor name", subjects: "Subjects to confirm", detail: "Photo and details to come", placeholder: true,
+      bio: "A third tutor joins here once confirmed, with their subjects and a short note." },
   ],
 }
 
@@ -146,9 +149,26 @@ export const faqs = [
 export const diagnostic = {
   ghost: "Begin",
   heading: "Start with a free 30-minute diagnostic.",
-  body: "Your child works through a few questions with a tutor. You get a short written note on what's solid, where the reasoning breaks, and a plan. It's yours whether or not you continue.",
+  body: "No payment and no sign-up. One WhatsApp message books it.",
+  facts: ["Free", "30 minutes", "Online or at home"],
+  steps: [
+    { title: "Send one message", body: "It's already written. Fill in the form or grade, the subject and where you'd like to meet." },
+    { title: "Meet for 30 minutes", body: "Your child works through a few questions with a tutor, online or at home." },
+    { title: "Get the written note", body: "What's solid, where the reasoning breaks, and a plan. It's yours whether or not you continue." },
+  ],
+  more: "How the diagnostic works",
+  pageTitle: "How the free diagnostic works.",
+  pageLede: "Three steps from your first message to a written plan.",
+  subjectsHeading: "Or start from a subject.",
+  chatName: "Gregory · First Principles",
+  chatLabel: "Your first message",
   cta: "Book on WhatsApp",
   student: "Are you a student? Message us yourself and add a parent to the chat.",
+}
+
+export const footer = {
+  blurb: "One-to-one Maths, Physics and Chemistry for Form 3–4 and Grade 10–11.",
+  top: "Back to top",
 }
 
 export const privacy = [

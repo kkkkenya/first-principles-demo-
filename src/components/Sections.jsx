@@ -2,7 +2,7 @@ import { Fragment, useEffect, useRef, useState } from "react"
 import { WaLink, WaIcon } from "./WaLink.jsx"
 import { art, ink, stepArt } from "../lib/art.js"
 import { wipeTo } from "../lib/wipe.js"
-import { how, programmes, about, safety, faqs, diagnostic, privacy, messages, brand, subjects, subjectPages } from "../content.js"
+import { how, programmes, about, safety, faqs, diagnostic, footer, privacy, messages, brand, subjects, subjectPages } from "../content.js"
 
 const [maths, physics, chemistry] = subjects
 const tone = (s) => ({ "--bg": s.bg, "--sh": s.shade })
@@ -91,29 +91,23 @@ export function Team() {
       <div className="wrap">
         <p className="kick rv">{about.kicker}</p>
         <h2 id="about-h" className="rv split"><Words text={about.heading} /></h2>
-        <ul className="team">
+        {/* Tutors arrive one at a time, each with a short note beside the circle. */}
+        <ol className="team">
           {about.team.map((t, i) => (
-            <li key={i} className={`rv${t.placeholder ? " ph" : ""}`}>
-              <span className="avwrap pop" aria-hidden="true">
+            <li key={i} className={`tutor rv${t.placeholder ? " ph" : ""}`} style={{ "--i": i }}>
+              <span className="avwrap" aria-hidden="true">
                 <svg className="av-ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" /></svg>
                 <span className="av"><span className="av-letter">{t.placeholder ? "?" : t.name[0]}</span></span>
-                {!t.placeholder && (
-                  // The subjects this tutor teaches circle them, staying upright as they go.
-                  <span className="av-orbit">
-                    {["compass", "magnet", "flask"].map((n, k) => (
-                      <span key={n} className="av-sat" style={{ "--a": `${k * 120}deg` }}>
-                        <span dangerouslySetInnerHTML={{ __html: ink(art[n](chemistry.shade)) }} />
-                      </span>
-                    ))}
-                  </span>
-                )}
               </span>
-              <h3>{t.name}</h3>
-              <p>{t.subjects}</p>
-              <small>{t.detail}</small>
+              <div className="tutor-note">
+                <h3>{t.name}</h3>
+                <p className="tutor-subj">{t.subjects}</p>
+                <p className="tutor-bio">{t.bio}</p>
+                <small>{t.detail}</small>
+              </div>
             </li>
           ))}
-        </ul>
+        </ol>
       </div>
     </section>
   )
@@ -142,14 +136,45 @@ export function Questions() {
   )
 }
 
+/** The three booking steps beside the WhatsApp message they'll send. Used on /book/. */
+export function BookSteps() {
+  return (
+    <div className="book-grid">
+      <ol className="book-steps">
+        {diagnostic.steps.map((s, i) => (
+          <li key={s.title} className="rv">
+            <b className="book-n" aria-hidden="true">{i + 1}</b>
+            <div><h3>{s.title}</h3><p>{s.body}</p></div>
+          </li>
+        ))}
+      </ol>
+      <div className="chat rv">
+        <div className="chat-head" aria-hidden="true"><span className="chat-av">G</span>{diagnostic.chatName}</div>
+        <p className="chat-label">{diagnostic.chatLabel}</p>
+        <p className="bubble">{messages.diagnostic}</p>
+        <WaLink message={messages.diagnostic} where="book-page" icon={false} className="big"><WaIcon /> {diagnostic.cta}</WaLink>
+      </div>
+    </div>
+  )
+}
+
+export function Facts() {
+  return (
+    <ul className="facts rv" aria-label="The diagnostic at a glance">
+      {diagnostic.facts.map((f) => <li key={f}>{f}</li>)}
+    </ul>
+  )
+}
+
 export function Final({ onPrivacy }) {
   return (
-    <section className="sec final" style={tone(maths)} aria-labelledby="final-h">
+    <section id="book" className="sec final" style={tone(maths)} aria-labelledby="final-h">
       <p className="ghost" data-drift aria-hidden="true">{diagnostic.ghost}</p>
       <div className="wrap">
         <h2 id="final-h" className="rv split"><Words text={diagnostic.heading} /></h2>
-        <p className="rv">{diagnostic.body}</p>
+        <p className="final-lede rv">{diagnostic.body}</p>
         <WaLink message={messages.diagnostic} where="final" icon={false} className="big rv"><WaIcon /> {diagnostic.cta}</WaLink>
+        <a className="more rv" href="./book/" onClick={(e) => wipeTo(e, "./book/", maths.bg)}>{diagnostic.more} <span aria-hidden="true">→</span></a>
         <WaLink message={messages.student} where="final-student" className="stu rv">{diagnostic.student}</WaLink>
         <Footer onPrivacy={onPrivacy} />
       </div>
@@ -161,17 +186,28 @@ export function Final({ onPrivacy }) {
 export function Footer({ onPrivacy, base = "./" }) {
   return (
     <footer className="foot">
-      <nav className="foot-subjects" aria-label="Subjects">
+      <div className="foot-brand">
+        <a className="foot-logo" href={base}>{brand.name}</a>
+        <p>{footer.blurb}</p>
+        <p>Online, or at home {brand.area}.</p>
+      </div>
+      <nav className="foot-col" aria-label="Subjects">
+        <h3>Subjects</h3>
         {subjects.map((s) => {
           const href = `${base}${subjectPages[s.name].slug}/`
-          return <a key={s.name} href={href} onClick={(e) => wipeTo(e, href, s.bg)}>{s.name}</a>
+          return <a key={s.name} href={href} onClick={(e) => wipeTo(e, href, s.bg)}><i style={{ background: s.bg }} aria-hidden="true" />{s.name}</a>
         })}
       </nav>
-      <span>First Principles, Nairobi</span>
-      <span>Online, or at home {brand.area}</span>
-      <a href={`mailto:${brand.email}`}>{brand.email}</a>
-      <WaLink message={messages.diagnostic} where="footer" className="">WhatsApp {brand.phoneDisplay}</WaLink>
-      <button type="button" onClick={onPrivacy}>Privacy</button>
+      <div className="foot-col">
+        <h3>Contact</h3>
+        <WaLink message={messages.diagnostic} where="footer" className="">WhatsApp {brand.phoneDisplay}</WaLink>
+        <a href={`mailto:${brand.email}`}>{brand.email}</a>
+      </div>
+      <div className="foot-base">
+        <span>© {new Date().getFullYear()} {brand.name}, Nairobi</span>
+        <button type="button" onClick={onPrivacy}>Privacy</button>
+        <a href="#top" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }) }}>{footer.top} ↑</a>
+      </div>
     </footer>
   )
 }
