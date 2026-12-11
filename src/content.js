@@ -41,7 +41,7 @@ export const subjects = [
   { name: "Maths", bg: "#C7B6E6", shade: "#9a83cf", line: "Algebra, geometry and calculus, rebuilt from the few rules they rest on." },
   { name: "Physics", bg: "#9ED2BC", shade: "#5ea787", line: "Motion, forces, electricity and waves, from what you can actually measure." },
   { name: "Chemistry", bg: "#F3B49E", shade: "#d9805f", line: "Moles, bonding and reactions, worked out from the particles up." },
-  { name: "Biology", bg: "#A9C8EC", shade: "#5f8fcb", line: "Cells, genetics and body systems, understood as how living things work." },
+  { name: "Biology", bg: "#A9C8EC", shade: "#5f8fcb", line: "Living things as working systems, from a single cell up to the whole body." },
 ]
 
 export const how = {
@@ -113,7 +113,7 @@ export const about = {
   // then drop `placeholder: true`. check-content.mjs warns while any placeholder is left.
   team: [
     { name: "Gregory", subjects: "Maths, Physics, Chemistry", detail: "Founder · Mechanical Engineering, Kenyatta University",
-      bio: "Gregory started First Principles to teach Maths, Physics and Chemistry from why each method works, not only how. He studies Mechanical Engineering at Kenyatta University, where the Form 3–4 maths and physics come up every week. Sessions start from what your child already knows and build up from there." },
+      bio: "Gregory started First Principles to teach Maths, Physics and Chemistry starting from why each method works. He studies Mechanical Engineering at Kenyatta University, where the Form 3–4 maths and physics come up every week. Sessions start from what your child already knows and build up from there." },
     { name: "Tutor name", subjects: "Subjects to confirm", detail: "Photo and details to come", placeholder: true,
       bio: "A second tutor, including Biology, joins once confirmed. Their name, subjects and a short note will go here." },
     { name: "Tutor name", subjects: "Subjects to confirm", detail: "Photo and details to come", placeholder: true,
