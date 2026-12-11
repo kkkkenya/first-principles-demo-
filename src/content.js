@@ -14,6 +14,9 @@ export const messages = {
     "Hi Gregory, I just finished KCSE and I'm interested in the Engineering & Science Bridge. When does the next group start?",
   senior: "Hi Gregory, my child is in Grade __ on the STEM pathway and needs help with __.",
   student: "Hi Gregory, I'm a student and I'd like a free diagnostic. Can I add my parent to this chat?",
+  maths: "Hi Gregory, I'd like a free Maths diagnostic for my child. Form/Grade: __. Topic they find hardest: __.",
+  physics: "Hi Gregory, I'd like a free Physics diagnostic for my child. Form/Grade: __. Topic they find hardest: __.",
+  chemistry: "Hi Gregory, I'd like a free Chemistry diagnostic for my child. Form/Grade: __. Topic they find hardest: __.",
 }
 
 export const brand = {
@@ -156,3 +159,50 @@ export const privacy = [
   "This site sets no cookies and stores nothing on your device. If visitor counting is switched on, it uses Plausible, which counts page visits and booking-button taps without identifying anyone.",
   "To see, correct or delete your data, message or email us and it will be done within 14 days.",
 ]
+
+// One page per subject (/maths/, /physics/, /chemistry/). Topics follow the KCSE syllabus
+// for Form 3 and 4; Grade 10–11 follows each school's scheme of work.
+export const subjectPages = {
+  Maths: {
+    slug: "maths",
+    title: "Maths for Form 3–4 and Grade 10–11",
+    intro: "Most Maths marks are lost to a method used in the wrong place, not a gap in knowledge. We start from why each method works, so your child can tell which one a question needs.",
+    topics: {
+      "Form 3": ["Quadratic expressions and equations", "Approximations and errors", "Trigonometry", "Surds", "Logarithms", "Commercial arithmetic", "Circles, chords and tangents", "Matrices", "Formulae and variations", "Sequences and series", "Vectors", "Binomial expansion", "Probability", "Compound proportion", "Graphical methods"],
+      "Form 4": ["Matrices and transformations", "Statistics", "Loci", "Trigonometry", "Three-dimensional geometry", "Longitudes and latitudes", "Linear programming", "Differentiation", "Area approximation", "Integration"],
+    },
+    stuck: [
+      { title: "Word problems", body: "The method is one they know. The trouble is seeing it under the story. We practise turning sentences into a sketch first." },
+      { title: "Trigonometry and 3D", body: "Most errors come from the wrong triangle. We draw it, name the sides, and only then pick the rule." },
+      { title: "Calculus", body: "Differentiation and integration taught as rules feel random. Taught as rate and area, they hang together." },
+    ],
+  },
+  Physics: {
+    slug: "physics",
+    title: "Physics for Form 3–4 and Grade 10–11",
+    intro: "Physics is a short list of ideas used again and again. We start from what you can measure, so a question about a lift, a lens or a circuit comes back to the same few laws.",
+    topics: {
+      "Form 3": ["Linear motion", "Refraction of light", "Newton's laws of motion", "Work, energy, power and machines", "Current electricity", "Waves", "Electrostatics", "Heating effect of a current", "Quantity of heat", "Gas laws"],
+      "Form 4": ["Thin lenses", "Uniform circular motion", "Floating and sinking", "Electromagnetic spectrum", "Electromagnetic induction", "Mains electricity", "Cathode rays", "X-rays", "Photoelectric effect", "Radioactivity", "Electronics"],
+    },
+    stuck: [
+      { title: "Motion and forces", body: "Graphs, equations and Newton's laws often get learnt as three topics. We treat them as one story about how things move." },
+      { title: "Electricity", body: "Circuits make sense once current, voltage and resistance mean something physical. We build that picture before the calculations." },
+      { title: "Practicals", body: "Paper 3 rewards careful readings, tables and graphs. We practise the routine until it runs on its own." },
+    ],
+  },
+  Chemistry: {
+    slug: "chemistry",
+    title: "Chemistry for Form 3–4 and Grade 10–11",
+    intro: "Chemistry feels like memorising until you see the particles. We work up from atoms and bonds, so reactions, moles and the organic families follow patterns instead of lists.",
+    topics: {
+      "Form 3": ["Gas laws", "The mole", "Organic chemistry I", "Nitrogen and its compounds", "Sulphur and its compounds", "Chlorine and its compounds"],
+      "Form 4": ["Acids, bases and salts", "Energy changes in reactions", "Reaction rates and equilibrium", "Electrochemistry", "Metals", "Organic chemistry II", "Radioactivity"],
+    },
+    stuck: [
+      { title: "The mole", body: "Almost every calculation leans on it. We make it a counting idea first, so the steps stop feeling like a recipe." },
+      { title: "Organic chemistry", body: "Names and reactions follow a handful of rules. Learn the rules, and the families sort themselves out." },
+      { title: "Qualitative analysis", body: "Paper 3 tests reasoning from observations. We practise saying what each result rules in and out." },
+    ],
+  },
+}

@@ -27,5 +27,10 @@ if (/gregory\.(webp|png|jpe?g)/.test(bundle + fs.readFileSync(path.join(dist, "i
 if (fs.readdirSync(dist).some((f) => /^gregory\./.test(f))) errors.push("dist contains Gregory's photo")
 if (/markers:\s*!0|markers:\s*true/.test(bundle)) errors.push("ScrollTrigger markers left on")
 
+for (const slug of ["maths", "physics", "chemistry"]) {
+  const f = path.join(dist, slug, "index.html")
+  if (!fs.existsSync(f)) errors.push(`missing subject page: ${slug}/index.html`)
+  else if (!fs.readFileSync(f, "utf8").includes("../assets/")) errors.push(`${slug}/index.html does not load ../assets/`)
+}
 if (errors.length) { console.error("BUILD CHECK FAILED\n- " + errors.join("\n- ")); process.exit(1) }
 console.log(`build check: ok (phone JS ${(initialGz / 1024).toFixed(1)} KB of ${BUDGET / 1024} KB budget; desktop total ${(gz / 1024).toFixed(1)} KB)`)

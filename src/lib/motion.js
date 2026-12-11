@@ -18,8 +18,36 @@ export async function startDesktopMotion() {
   gsap.ticker.add(tick)
   gsap.ticker.lagSmoothing(0)
 
-  // Reveals: each group rises in, staggered, once.
-  const els = gsap.utils.toArray(".rv")
+  const ease = "expo.out"
+  // Headings rise word by word out of a mask.
+  const words = gsap.utils.toArray(".rv.split").map((h) =>
+    gsap.from(h.querySelectorAll(".wd > span"), { yPercent: 115, rotate: 4, duration: 1, ease, stagger: 0.06, scrollTrigger: { trigger: h, start: "top 90%", once: true } })
+  )
+  // Big step numbers slide up through their own line.
+  const nums = gsap.utils.toArray(".mask > span").map((n, i) =>
+    gsap.from(n, { yPercent: 100, duration: 0.9, ease, delay: (i % 4) * 0.08, scrollTrigger: { trigger: n.parentElement, start: "top 92%", once: true } })
+  )
+  // Paper instruments and avatars pop onto their cards like stickers.
+  const pops = ScrollTrigger.batch(".pop", {
+    start: "top 92%",
+    once: true,
+    onEnter: (b) => gsap.fromTo(b, { scale: 0, rotate: -28 }, { scale: 1, rotate: 0, duration: 0.9, ease: "back.out(2.2)", stagger: 0.1, delay: 0.2 }),
+  })
+  gsap.set(".pop", { scale: 0 })
+  // Topic chips drop in one after another.
+  const chips = ScrollTrigger.batch(".chip", {
+    start: "top 94%",
+    once: true,
+    onEnter: (b) => gsap.fromTo(b, { y: 24, opacity: 0, rotate: () => gsap.utils.random(-8, 8) }, { y: 0, opacity: 1, rotate: 0, duration: 0.7, ease: "back.out(1.8)", stagger: 0.035 }),
+  })
+  gsap.set(".chip", { opacity: 0 })
+  // The giant ghost word slides sideways as you scroll past it.
+  const ghosts = gsap.utils.toArray("[data-drift]").map((g) =>
+    gsap.fromTo(g, { xPercent: -8 }, { xPercent: 8, ease: "none", scrollTrigger: { trigger: g.parentElement, start: "top bottom", end: "bottom top", scrub: true } })
+  )
+
+  // Reveals: each group rises in, staggered, once (split headings animate their words instead).
+  const els = gsap.utils.toArray(".rv:not(.split)")
   gsap.set(els, { opacity: 0, y: 34 })
   const triggers = ScrollTrigger.batch(els, {
     start: "top 88%",
@@ -33,6 +61,9 @@ export async function startDesktopMotion() {
   document.fonts?.ready.then(() => ScrollTrigger.refresh())
   return () => {
     triggers.forEach((t) => t.kill())
+    pops.forEach((t) => t.kill())
+    chips.forEach((t) => t.kill())
+    ;[...words, ...nums, ...ghosts].forEach((t) => t.scrollTrigger?.kill())
     drift.forEach((t) => t.scrollTrigger?.kill())
     gsap.ticker.remove(tick)
     lenis.destroy()

@@ -5,7 +5,7 @@ import os from "node:os"
 import path from "node:path"
 import { preview } from "vite"
 import { chromium } from "playwright-core"
-import { hero, messages } from "../src/content.js"
+import { hero, messages, subjectPages } from "../src/content.js"
 
 // Any installed Playwright Chromium will do: newest full browser first, then the headless shell.
 function findChromium() {
@@ -38,14 +38,14 @@ catch {
   browser = await chromium.launch({ executablePath: shell })
 }
 
-async function open(name, opts) {
+async function open(name, opts, at = url) {
   const ctx = await browser.newContext(opts)
   const page = await ctx.newPage()
   const requests = []
   page.on("request", (r) => requests.push(r.url()))
   page.on("pageerror", (e) => fail(`${name}: page error ${e.message}`))
   page.on("console", (m) => m.type() === "error" && !/fonts\.g|ERR_CONNECTION/.test(m.text()) && fail(`${name}: console error ${m.text()}`))
-  await page.goto(url, { waitUntil: "networkidle" })
+  await page.goto(at, { waitUntil: "networkidle" })
   return { ctx, page, requests }
 }
 
@@ -169,6 +169,52 @@ async function screens(page) {
   if (requests.some((r) => /lenis|Magnet/.test(r))) fail("reduced motion: smooth scroll or magnet loaded")
   const moving = await page.evaluate(() => document.getAnimations().filter((a) => a.playState === "running").length)
   if (moving) fail(`reduced motion: ${moving} animations still running`)
+  await ctx.close()
+}
+
+// ---------- Subject pages ----------
+const known = new Set(Object.values(messages))
+for (const [name, sp] of Object.entries(subjectPages)) {
+  const at = `${url}${sp.slug}/`
+  for (const [tag, opts] of [["desktop", { viewport: { width: 1280, height: 800 } }], ["phone", { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }]]) {
+    const label = `${sp.slug} ${tag}`
+    const { ctx, page, requests } = await open(label, opts, at)
+    await wait(1500)
+    const h1 = (await page.locator("h1").textContent()).trim()
+    if (h1 !== sp.title) fail(`${label}: h1 is "${h1}"`)
+    const n = await screens(page)
+    if (n > MAX_SCREENS) fail(`${label}: page is ${n.toFixed(1)} screens long (max ${MAX_SCREENS})`)
+    const h2 = await page.$eval("#topics-h", (h) => h.innerText.replace(/\s+/g, " ").trim())
+    if (h2 !== `${name}, topic by topic.`) fail(`${label}: heading reads "${h2}" (word spaces lost?)`)
+    const chips = await page.$$eval(".chip", (c) => c.length)
+    const want = Object.values(sp.topics).flat().length
+    if (chips !== want) fail(`${label}: ${chips} topics shown, expected ${want}`)
+    for (const h of await page.$$eval('a[href^="https://wa.me/"]', (as) => as.map((a) => a.href))) {
+      const text = decodeURIComponent(new URL(h).searchParams.get("text") || "")
+      if (!known.has(text)) fail(`${label}: WhatsApp link with unknown message: ${text.slice(0, 40)}`)
+    }
+    if (!(await page.$(`a[href^="https://wa.me/"][href*="${encodeURIComponent(name)}"]`))) fail(`${label}: no ${name}-specific booking link`)
+    if (tag === "phone") {
+      for (const lib of ["lenis", "gsap", "Magnet"]) if (requests.some((r) => r.includes(lib))) fail(`${label}: downloaded ${lib}`)
+      const clipped = await page.$$eval(".page *", (els) =>
+        els.filter((e) => !(e instanceof SVGElement) && !e.closest(".stage, .ribbon") && e.getClientRects().length && getComputedStyle(e).position !== "fixed")
+          .filter((e) => e.getBoundingClientRect().right > innerWidth + 1).map((e) => `${e.tagName.toLowerCase()}.${String(e.className).split(" ")[0]}`))
+      if (clipped.length) fail(`${label}: cut off at the right edge: ${[...new Set(clipped)].slice(0, 6).join(", ")}`)
+    } else {
+      for (let y = 0; y < (await page.evaluate(() => document.body.scrollHeight)); y += 500) { await page.mouse.wheel(0, 500); await wait(120) }
+      await wait(1500)
+      const hidden = await page.$$eval(".rv, .chip, .pop", (els) => els.filter((e) => Number(getComputedStyle(e).opacity) < 0.95 || getComputedStyle(e).transform === "matrix(0, 0, 0, 0, 0, 0)").length)
+      if (hidden) fail(`${label}: ${hidden} elements never revealed after scrolling`)
+    }
+    if (shots) await page.screenshot({ path: path.join(shots, `${sp.slug}-${tag}.png`), fullPage: true })
+    await ctx.close()
+  }
+}
+// Explore link on the home page leads to the subject page.
+{
+  const { ctx, page } = await open("explore", { viewport: { width: 1280, height: 800 } })
+  await page.locator(".explore").click()
+  await page.waitForURL(/\/maths\/$/, { timeout: 5000 }).catch(() => fail(`explore: did not reach /maths/ (at ${page.url()})`))
   await ctx.close()
 }
 

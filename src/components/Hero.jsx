@@ -2,13 +2,15 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { WaLink } from "./WaLink.jsx"
 import { Magnetic } from "./Fx.jsx"
 import { art, ratio, ink, scenes } from "../lib/art.js"
-import { hero, subjects, messages } from "../content.js"
+import { hero, subjects, messages, subjectPages } from "../content.js"
+import { desktopMotion } from "../lib/motion.js"
+import { wipeTo } from "../lib/wipe.js"
 
 const reduced = () => typeof window !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches
 const px = (n) => `calc(${n} * var(--u))`
 
 /** One drawing, absolutely placed on the 1440 × 900 frame. */
-function Piece({ name, x, y, w, r = 0, shade, front = false, bob = 0 }) {
+export function Piece({ name, x, y, w, r = 0, shade, front = false, bob = 0 }) {
   const svg = front ? ink(art[name](shade)) : art[name](shade)
   const style = { left: px(x), top: px(y), width: px(w), height: px(w * ratio[name]) }
   if (front) return <div className="piece" style={style} dangerouslySetInnerHTML={{ __html: svg }} />
@@ -17,7 +19,7 @@ function Piece({ name, x, y, w, r = 0, shade, front = false, bob = 0 }) {
   return <div className="piece" style={style}><div className="bob" style={inner} dangerouslySetInnerHTML={{ __html: svg }} /></div>
 }
 
-function Slide({ s, i }) {
+export function Slide({ s, i }) {
   const sc = scenes[s.name]
   const [hn, hx, hy, hw] = sc.hero
   const layer = (l) => sc.pieces.filter((p) => p[5] === l).map(([n, x, y, w, r], k) => <Piece key={k} name={n} x={x} y={y} w={w} r={r} shade={s.shade} bob={i * 7 + k} />)
@@ -49,6 +51,55 @@ function cover(t) {
   return C[i] + (C[i + 1] - C[i]) * (3 * k * k - 2 * k * k * k)
 }
 
+export function fitStage(el) {
+  if (!el) return
+  const vw = el.clientWidth, vh = el.clientHeight
+  const mobile = vw <= 820 || vh > vw
+  const u = mobile ? Math.min(vw / 640, (vh - 230) / 620) : Math.min(vw / 1440, vh / 900)
+  el.style.setProperty("--u", u + "px")
+  el.style.setProperty("--fy", mobile ? "8px" : "0px")
+  el.style.setProperty("--n", mobile ? "1px" : Math.max(0.6, Math.min(1.3, Math.min(vw / 1440, vh / 900))) + "px")
+  // Every word is centred on the same cap line; long words shrink and tighten to fit.
+  const visible = mobile ? Math.min(1440, vw / u) * 0.92 : 1330
+  const g = document.createElement("canvas").getContext("2d")
+  g.font = "700 100px Poppins"
+  el.querySelectorAll(".word").forEach((w) => {
+    const m = g.measureText(w.textContent)
+    const ink100 = m.actualBoundingBoxLeft + m.actualBoundingBoxRight
+    let F = 430, ls = "0.005em"
+    if ((ink100 * F) / 100 > visible) { ls = "-0.035em"; F = Math.min(430, ((mobile ? visible : 1400) / ink100) * 100) }
+    w.style.fontSize = px(F)
+    w.style.letterSpacing = ls
+    w.style.top = px(403.5 + (0.698 * F) / 2 - 0.85 * F)
+  })
+}
+
+/** Desktop only: the layers of the visible slide lean toward the cursor, deeper layers more. */
+export function useParallax(root) {
+  useEffect(() => {
+    const el = root.current
+    if (!el || !desktopMotion()) return
+    let tx = 0, ty = 0, x = 0, y = 0, raf = 0
+    const move = (e) => {
+      const r = el.getBoundingClientRect()
+      tx = (e.clientX - r.left) / r.width - 0.5
+      ty = (e.clientY - r.top) / r.height - 0.5
+      if (!raf) raf = requestAnimationFrame(step)
+    }
+    const step = () => {
+      x += (tx - x) * 0.08
+      y += (ty - y) * 0.08
+      el.querySelectorAll(".slide.cur .layer").forEach((l) => {
+        const k = +l.dataset.k
+        l.style.translate = `${(-x * k * 60).toFixed(1)}px ${(-y * k * 36).toFixed(1)}px`
+      })
+      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.001 ? requestAnimationFrame(step) : 0
+    }
+    el.addEventListener("pointermove", move)
+    return () => { el.removeEventListener("pointermove", move); cancelAnimationFrame(raf) }
+  }, [])
+}
+
 export function Hero() {
   const root = useRef(null)
   const tabsRef = useRef(null)
@@ -69,27 +120,7 @@ export function Hero() {
   }
 
   function layout() {
-    const el = root.current
-    if (!el) return
-    const vw = el.clientWidth, vh = el.clientHeight
-    const mobile = vw <= 820 || vh > vw
-    const u = mobile ? Math.min(vw / 640, (vh - 230) / 620) : Math.min(vw / 1440, vh / 900)
-    el.style.setProperty("--u", u + "px")
-    el.style.setProperty("--fy", mobile ? "8px" : "0px")
-    el.style.setProperty("--n", mobile ? "1px" : Math.max(0.6, Math.min(1.3, Math.min(vw / 1440, vh / 900))) + "px")
-    // Every word is centred on the same cap line; long words shrink and tighten to fit.
-    const visible = mobile ? Math.min(1440, vw / u) * 0.92 : 1330
-    const g = document.createElement("canvas").getContext("2d")
-    g.font = "700 100px Poppins"
-    el.querySelectorAll(".word").forEach((w) => {
-      const m = g.measureText(w.textContent)
-      const ink100 = m.actualBoundingBoxLeft + m.actualBoundingBoxRight
-      let F = 430, ls = "0.005em"
-      if ((ink100 * F) / 100 > visible) { ls = "-0.035em"; F = Math.min(430, ((mobile ? visible : 1400) / ink100) * 100) }
-      w.style.fontSize = px(F)
-      w.style.letterSpacing = ls
-      w.style.top = px(403.5 + (0.698 * F) / 2 - 0.85 * F)
-    })
+    fitStage(root.current)
     placeLine(cur.current)
   }
 
@@ -188,7 +219,9 @@ export function Hero() {
     }
   }, [])
 
+  useParallax(root)
   const s = subjects[active]
+  const page = subjectPages[s.name]
   return (
     <header id="top" ref={root} className="hero" style={{ background: s.bg }} aria-roledescription="carousel" aria-label="Subjects">
       <div className="stage">
@@ -216,6 +249,9 @@ export function Hero() {
         <div className="intro rise">
           <h1 id="hero-h">{hero.headlineStart} {hero.headlineEnd}</h1>
           <p aria-live="polite">{s.line}</p>
+          <a className="explore" href={`./${page.slug}/`} onClick={(e) => wipeTo(e, `./${page.slug}/`, s.bg)}>
+            Explore {s.name} topics <span aria-hidden="true">→</span>
+          </a>
         </div>
         <p className="hero-price rise"><b>{hero.price}</b>{hero.priceNote}</p>
         <button className="arrow prev rise" aria-label="Previous subject" onClick={() => { poke(); prev() }}>

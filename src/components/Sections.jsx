@@ -1,10 +1,19 @@
-import { useEffect, useRef, useState } from "react"
+import { Fragment, useEffect, useRef, useState } from "react"
 import { WaLink, WaIcon } from "./WaLink.jsx"
 import { art, ink } from "../lib/art.js"
-import { how, programmes, about, safety, faqs, diagnostic, privacy, messages, brand, subjects } from "../content.js"
+import { wipeTo } from "../lib/wipe.js"
+import { how, programmes, about, safety, faqs, diagnostic, privacy, messages, brand, subjects, subjectPages } from "../content.js"
 
 const [maths, physics, chemistry] = subjects
 const tone = (s) => ({ "--bg": s.bg, "--sh": s.shade })
+
+/** A heading split into words so desktop motion can lift them one by one. Reads as plain text. */
+export function Words({ text }) {
+  // The space sits between the masks: inside an inline-block it would be trimmed away.
+  return text.split(" ").map((w, i, all) => (
+    <Fragment key={i}><span className="wd"><span>{w}</span></span>{i < all.length - 1 ? " " : ""}</Fragment>
+  ))
+}
 
 /** A floating cut-out in a section corner. */
 function Deco({ name, shade, style }) {
@@ -17,11 +26,11 @@ export function How() {
       <Deco name="setsq" shade={maths.shade} style={{ right: "6%", top: "12%", width: 150 }} />
       <div className="wrap">
         <p className="kick rv">{how.kicker}</p>
-        <h2 id="how-h" className="rv">{how.heading}</h2>
+        <h2 id="how-h" className="rv split"><Words text={how.heading} /></h2>
         <ol className="steps">
           {how.steps.map((s, i) => (
             <li key={s.title} className="rv">
-              <b aria-hidden="true">0{i + 1}</b>
+              <b aria-hidden="true" className="mask"><span>0{i + 1}</span></b>
               <h3>{s.title}</h3>
               <p>{s.body}</p>
             </li>
@@ -38,12 +47,12 @@ export function Programmes() {
       <Deco name="ball" shade={physics.shade} style={{ right: "8%", top: "9%", width: 90 }} />
       <div className="wrap">
         <p className="kick rv">{programmes.kicker}</p>
-        <h2 id="prog-h" className="rv">{programmes.heading}</h2>
+        <h2 id="prog-h" className="rv split"><Words text={programmes.heading} /></h2>
         <p className="cap rv">{programmes.capacity}</p>
         <ul className="cards">
           {programmes.items.map((p) => (
             <li key={p.id} className="card rv">
-              <span className="card-art" aria-hidden="true" dangerouslySetInnerHTML={{ __html: ink(art[p.art](physics.shade)) }} />
+              <span className="card-art pop" aria-hidden="true" dangerouslySetInnerHTML={{ __html: ink(art[p.art](physics.shade)) }} />
               <p className="who">{p.who}</p>
               <h3>{p.name}</h3>
               <p>{p.body}</p>
@@ -68,11 +77,11 @@ export function Team() {
       <Deco name="atom" shade={chemistry.shade} style={{ right: "5%", top: "14%", width: 130 }} />
       <div className="wrap">
         <p className="kick rv">{about.kicker}</p>
-        <h2 id="about-h" className="rv">{about.heading}</h2>
+        <h2 id="about-h" className="rv split"><Words text={about.heading} /></h2>
         <ul className="team">
           {about.team.map((t, i) => (
             <li key={i} className={`rv${t.placeholder ? " ph" : ""}`}>
-              <span className="av" aria-hidden="true">{t.placeholder ? "?" : t.name[0]}</span>
+              <span className="av pop" aria-hidden="true">{t.placeholder ? "?" : t.name[0]}</span>
               <h3>{t.name}</h3>
               <p>{t.subjects}</p>
               <small>{t.detail}</small>
@@ -93,7 +102,7 @@ export function Questions() {
     <section id="questions" className="sec" style={tone(physics)} aria-labelledby="q-h">
       <div className="wrap narrow">
         <p className="kick rv">Questions</p>
-        <h2 id="q-h" className="rv">Before you book.</h2>
+        <h2 id="q-h" className="rv split"><Words text="Before you book." /></h2>
         <div className="faq rv">
           {items.map((f) => (
             <details key={f.q}>
@@ -110,21 +119,34 @@ export function Questions() {
 export function Final({ onPrivacy }) {
   return (
     <section className="sec final" style={tone(maths)} aria-labelledby="final-h">
-      <p className="ghost" aria-hidden="true">{diagnostic.ghost}</p>
+      <p className="ghost" data-drift aria-hidden="true">{diagnostic.ghost}</p>
       <div className="wrap">
-        <h2 id="final-h" className="rv">{diagnostic.heading}</h2>
+        <h2 id="final-h" className="rv split"><Words text={diagnostic.heading} /></h2>
         <p className="rv">{diagnostic.body}</p>
         <WaLink message={messages.diagnostic} where="final" icon={false} className="big rv"><WaIcon /> {diagnostic.cta}</WaLink>
         <WaLink message={messages.student} where="final-student" className="stu rv">{diagnostic.student}</WaLink>
-        <footer className="foot">
-          <span>First Principles, Nairobi</span>
-          <span>Online, or at home {brand.area}</span>
-          <a href={`mailto:${brand.email}`}>{brand.email}</a>
-          <WaLink message={messages.diagnostic} where="footer" className="">WhatsApp {brand.phoneDisplay}</WaLink>
-          <button type="button" onClick={onPrivacy}>Privacy</button>
-        </footer>
+        <Footer onPrivacy={onPrivacy} />
       </div>
     </section>
+  )
+}
+
+/** Footer shared by every page. `base` is the path back to the site root. */
+export function Footer({ onPrivacy, base = "./" }) {
+  return (
+    <footer className="foot">
+      <nav className="foot-subjects" aria-label="Subjects">
+        {subjects.map((s) => {
+          const href = `${base}${subjectPages[s.name].slug}/`
+          return <a key={s.name} href={href} onClick={(e) => wipeTo(e, href, s.bg)}>{s.name}</a>
+        })}
+      </nav>
+      <span>First Principles, Nairobi</span>
+      <span>Online, or at home {brand.area}</span>
+      <a href={`mailto:${brand.email}`}>{brand.email}</a>
+      <WaLink message={messages.diagnostic} where="footer" className="">WhatsApp {brand.phoneDisplay}</WaLink>
+      <button type="button" onClick={onPrivacy}>Privacy</button>
+    </footer>
   )
 }
 
@@ -147,7 +169,7 @@ export function PrivacyDialog({ open, onClose }) {
 }
 
 /** On phones, a WhatsApp bar appears once the hero has scrolled away. */
-export function MobileBar() {
+export function MobileBar({ message = messages.diagnostic }) {
   const [show, setShow] = useState(false)
   useEffect(() => {
     const onScroll = () => setShow(window.scrollY > window.innerHeight * 0.8)
@@ -157,7 +179,7 @@ export function MobileBar() {
   }, [])
   return (
     <div className={`mbar${show ? " on" : ""}`} inert={!show}>
-      <WaLink message={messages.diagnostic} where="mobile-bar" icon={false}><WaIcon /> Book a free diagnostic</WaLink>
+      <WaLink message={message} where="mobile-bar" icon={false}><WaIcon /> Book a free diagnostic</WaLink>
     </div>
   )
 }
