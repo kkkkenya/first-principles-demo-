@@ -196,9 +196,6 @@
   /* Compass: turns about its needle point while the pencil leg draws the arc. */
   .turn { transform-origin: 44px 466px; animation: turn 4.4s ease-in-out infinite; }
   .trace { stroke-dasharray: 20 20; animation: trace 4.4s ease-in-out infinite; }
-  /* Protractor: the arm opens to 120° and the measured angle fills in behind it. */
-  .arm { transform-origin: 110px 115px; animation: arm 4s ease-in-out infinite; }
-  .wedge { stroke-dasharray: 180 180; animation: wedge 4s ease-in-out infinite; }
   /* Magnet: field runs out of N, round, into S; strongest straight across the gap. */
   .field { stroke-dasharray: 18 14; animation: flow 1.4s linear infinite; }
   .field.f2 { animation-duration: 2.4s; }
@@ -227,8 +224,6 @@
 }
 @keyframes turn { 0%, 10% { transform: rotate(0); } 65%, 85% { transform: rotate(-20deg); } 100% { transform: rotate(0); } }
 @keyframes trace { 0%, 10% { stroke-dashoffset: 20; opacity: 1; } 65%, 85% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
-@keyframes arm { 0%, 12% { transform: rotate(0); } 60%, 85% { transform: rotate(-120deg); } 100% { transform: rotate(0); } }
-@keyframes wedge { 0%, 12% { stroke-dashoffset: 180; } 60%, 85% { stroke-dashoffset: 60; } 100% { stroke-dashoffset: 180; } }
 @keyframes flow { to { stroke-dashoffset: -64; } }
 @keyframes glint { 0%, 60%, 100% { transform: scale(0); } 75% { transform: scale(1.3) rotate(45deg); } }
 @keyframes boing { from { transform: scaleY(1); } to { transform: scaleY(.84); } }
