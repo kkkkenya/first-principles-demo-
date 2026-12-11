@@ -58,21 +58,7 @@ export async function startDesktopMotion() {
   }
 
   // Reveals: each group rises in, staggered, once (split headings animate their words instead).
-  // Tutors: one at a time, the circle pops and its note slides out to the side.
-  let team
-  const tutors = gsap.utils.toArray(".tutor")
-  if (tutors.length) {
-    gsap.set(tutors, { opacity: 0, x: -60 })
-    team = gsap.timeline({ scrollTrigger: { trigger: ".team", start: "top 80%", once: true } })
-    tutors.forEach((t, i) => {
-      const at = i * 0.55
-      team.to(t, { opacity: 1, x: 0, duration: 0.7, ease: "expo.out" }, at)
-        .fromTo(t.querySelector(".av"), { scale: 0, rotate: -30 }, { scale: 1, rotate: 0, duration: 0.8, ease: "back.out(2)" }, at)
-        .fromTo(t.querySelector(".tutor-note"), { clipPath: "inset(0 100% 0 0 round 18px)", x: -30 }, { clipPath: "inset(0 0% 0 0 round 18px)", x: 0, duration: 0.8, ease: "power3.out", clearProps: "clipPath" }, at + 0.25)
-    })
-  }
-
-  const els = gsap.utils.toArray(".rv:not(.split):not(.tutor)")
+  const els = gsap.utils.toArray(".rv:not(.split)")
   gsap.set(els, { opacity: 0, y: 34 })
   const triggers = ScrollTrigger.batch(els, {
     start: "top 88%",
@@ -89,7 +75,6 @@ export async function startDesktopMotion() {
     pops.forEach((t) => t.kill())
     chips.forEach((t) => t.kill())
     trail?.scrollTrigger?.kill()
-    team?.scrollTrigger?.kill()
     ;[...words, ...nums, ...ghosts].forEach((t) => t.scrollTrigger?.kill())
     drift.forEach((t) => t.scrollTrigger?.kill())
     gsap.ticker.remove(tick)

@@ -7,7 +7,7 @@ import { useMotion } from "../lib/useMotion.js"
 import { subjects, subjectPages, diagnostic, messages } from "../content.js"
 
 const [maths] = subjects
-const icon = { Maths: "compass", Physics: "magnet", Chemistry: "flask" }
+const icon = { Maths: "compass", Physics: "magnet", Chemistry: "flask", Biology: "microscope" }
 
 /** /book/: how the free diagnostic works, the message to send, and a way into each subject. */
 export default function BookPage() {

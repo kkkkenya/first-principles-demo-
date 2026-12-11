@@ -9,7 +9,7 @@ import { useMotion } from "../lib/useMotion.js"
 import { subjects, subjectPages, messages, hero } from "../content.js"
 
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches
-const stuckArt = { Maths: ["setsq", "protractor", "pi"], Physics: ["lens", "spring", "prism"], Chemistry: ["atom", "tube", "drop"] }
+const stuckArt = { Maths: ["setsq", "protractor", "pi"], Physics: ["lens", "spring", "prism"], Chemistry: ["atom", "tube", "drop"], Biology: ["dna", "leaf", "cell"] }
 
 function SubjectHero({ s, page }) {
   const root = useRef(null)

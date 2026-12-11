@@ -11,12 +11,13 @@ export const messages = {
     "Hi Gregory, I'd like a free diagnostic for my child. Form/Grade: __. Subject(s): __. Online or home (area): __.",
   form3: "Hi Gregory, my child is in Form 3 (KCSE 2027). Can we book the free diagnostic for __?",
   bridge:
-    "Hi Gregory, I just finished KCSE and I'm interested in the Engineering & Science Bridge. When does the next group start?",
+    "Hi Gregory, I just finished KCSE and I'm interested in the University Bridge. When does the next group start?",
   senior: "Hi Gregory, my child is in Grade __ on the STEM pathway and needs help with __.",
   student: "Hi Gregory, I'm a student and I'd like a free diagnostic. Can I add my parent to this chat?",
   maths: "Hi Gregory, I'd like a free Maths diagnostic for my child. Form/Grade: __. Topic they find hardest: __.",
   physics: "Hi Gregory, I'd like a free Physics diagnostic for my child. Form/Grade: __. Topic they find hardest: __.",
   chemistry: "Hi Gregory, I'd like a free Chemistry diagnostic for my child. Form/Grade: __. Topic they find hardest: __.",
+  biology: "Hi Gregory, I'd like a free Biology diagnostic for my child. Form/Grade: __. Topic they find hardest: __.",
 }
 
 export const brand = {
@@ -28,7 +29,7 @@ export const brand = {
 
 // The h1 sits top left of the hero; the giant subject word behind it is decoration.
 export const hero = {
-  headlineStart: "One-to-one Maths, Physics and Chemistry",
+  headlineStart: "One-to-one Maths, Physics, Chemistry and Biology",
   headlineEnd: "for Form 3–4 and Grade 10–11.",
   cta: "Book a free diagnostic",
   price: "KES 1,500",
@@ -40,17 +41,20 @@ export const subjects = [
   { name: "Maths", bg: "#C7B6E6", shade: "#9a83cf", line: "Algebra, geometry and calculus, rebuilt from the few rules they rest on." },
   { name: "Physics", bg: "#9ED2BC", shade: "#5ea787", line: "Motion, forces, electricity and waves, from what you can actually measure." },
   { name: "Chemistry", bg: "#F3B49E", shade: "#d9805f", line: "Moles, bonding and reactions, worked out from the particles up." },
+  { name: "Biology", bg: "#A9C8EC", shade: "#5f8fcb", line: "Cells, genetics and body systems, understood as how living things work." },
 ]
 
 export const how = {
   kicker: "How it works",
   heading: "Four steps, for every topic.",
   steps: [
-    { title: "Find the real question", body: "Work out what kind of problem it is before reaching for a formula." },
-    { title: "Go back to what's true", body: "Name the one fact the answer rests on, and rebuild the method from it." },
-    { title: "Drill the routine", body: "Anything that's just a skill gets practised until it's fast, with timed papers every few weeks." },
-    { title: "Explain it back", body: "Your child explains each answer in their own words. Where they stall is what we work on next." },
+    { title: "Ask what it's really asking", body: "Before any formula, your child names the kind of problem and what the answer has to be." },
+    { title: "Start from what's true", body: "Find the basic idea it rests on: a definition, a law, how the particles or cells behave." },
+    { title: "Build the method from it", body: "Work the method out from that idea instead of memorising it, then practise until it's quick." },
+    { title: "Explain it back", body: "Your child solves a new question and says why each step works. Where they stall is what we work on next." },
   ],
+  goalLabel: "The goal",
+  goal: "Faced with a question they haven't seen, your child can work out the method from first principles instead of hunting for one they memorised.",
 }
 
 export const programmes = {
@@ -63,7 +67,7 @@ export const programmes = {
       name: "KCSE 2027",
       who: "Form 3 now",
       art: "compass",
-      body: "Maths, Physics and Chemistry until the exam, around the school timetable. The 2027 KCSE is the last under 8-4-4.",
+      body: "Maths, Physics, Chemistry and Biology until the exam, around the school timetable. The 2027 KCSE is the last under 8-4-4.",
       prices: [
         { label: "Online, 60 minutes", price: "KES 1,500" },
         { label: "Monthly plan: 8 online sessions", price: "KES 11,000" },
@@ -74,10 +78,10 @@ export const programmes = {
     },
     {
       id: "bridge",
-      name: "Engineering & Science Bridge",
+      name: "University Bridge",
       who: "Just finished KCSE",
       art: "magnet",
-      body: "Calculus and mechanics before first year. Online, groups of 4 to 6, two evenings a week for 8 weeks.",
+      body: "The maths and science first year builds on, for engineering, medicine or any science degree. Online, groups of 4 to 6, two evenings a week for 8 weeks.",
       prices: [
         { label: "Full programme", price: "KES 14,000" },
         { label: "If booked before KCSE results", price: "KES 12,000" },
@@ -91,7 +95,7 @@ export const programmes = {
       name: "Senior School STEM",
       who: "Grade 10–11",
       art: "flask",
-      body: "Core Mathematics, Physics and Chemistry, one to one, following your school's scheme of work.",
+      body: "Core Mathematics, Physics, Chemistry and Biology, one to one, following your school's scheme of work.",
       prices: [
         { label: "Online, 60 minutes", price: "KES 1,500" },
         { label: "In person, 2 hours", price: "KES 3,000" },
@@ -109,11 +113,11 @@ export const about = {
   // then drop `placeholder: true`. check-content.mjs warns while any placeholder is left.
   team: [
     { name: "Gregory", subjects: "Maths, Physics, Chemistry", detail: "Founder · Mechanical Engineering, Kenyatta University",
-      bio: "Uses this maths and physics every week in engineering classes, and teaches each topic from the idea up." },
+      bio: "Gregory started First Principles to teach Maths, Physics and Chemistry from why each method works, not only how. He studies Mechanical Engineering at Kenyatta University, where the Form 3–4 maths and physics come up every week. Sessions start from what your child already knows and build up from there." },
     { name: "Tutor name", subjects: "Subjects to confirm", detail: "Photo and details to come", placeholder: true,
-      bio: "A second tutor joins here once confirmed, with their subjects and a short note." },
+      bio: "A second tutor, including Biology, joins once confirmed. Their name, subjects and a short note will go here." },
     { name: "Tutor name", subjects: "Subjects to confirm", detail: "Photo and details to come", placeholder: true,
-      bio: "A third tutor joins here once confirmed, with their subjects and a short note." },
+      bio: "A third tutor joins once confirmed. Their name, subjects and a short note will go here." },
   ],
 }
 
@@ -167,7 +171,7 @@ export const diagnostic = {
 }
 
 export const footer = {
-  blurb: "One-to-one Maths, Physics and Chemistry for Form 3–4 and Grade 10–11.",
+  blurb: "One-to-one Maths, Physics, Chemistry and Biology for Form 3–4 and Grade 10–11.",
   top: "Back to top",
 }
 
@@ -180,7 +184,7 @@ export const privacy = [
   "To see, correct or delete your data, message or email us and it will be done within 14 days.",
 ]
 
-// One page per subject (/maths/, /physics/, /chemistry/). Topics follow the KCSE syllabus
+// One page per subject (/maths/, /physics/, /chemistry/, /biology/). Topics follow the KCSE syllabus
 // for Form 3 and 4; Grade 10–11 follows each school's scheme of work.
 export const subjectPages = {
   Maths: {
@@ -223,6 +227,20 @@ export const subjectPages = {
       { title: "The mole", body: "Almost every calculation leans on it. We make it a counting idea first, so the steps stop feeling like a recipe." },
       { title: "Organic chemistry", body: "Names and reactions follow a handful of rules. Learn the rules, and the families sort themselves out." },
       { title: "Qualitative analysis", body: "Paper 3 tests reasoning from observations. We practise saying what each result rules in and out." },
+    ],
+  },
+  Biology: {
+    slug: "biology",
+    title: "Biology for Form 3–4 and Grade 10–11",
+    intro: "Biology looks like a long list of facts until you ask what each part is for. We start from how cells and systems work, so structures, processes and diagrams explain each other.",
+    topics: {
+      "Form 3": ["Classification II", "Ecology", "Reproduction in plants and animals"],
+      "Form 4": ["Genetics", "Evolution", "Reception, response and co-ordination", "Support and movement in plants and animals"],
+    },
+    stuck: [
+      { title: "Genetics", body: "Crosses and ratios follow from how chromosomes separate. We draw each cross out until the ratios stop being guesses." },
+      { title: "Long processes", body: "Reproduction and co-ordination are chains of causes. We learn each step as the reason for the next, not as a list." },
+      { title: "Practicals", body: "Paper 3 asks you to reason from specimens and photographs. We practise linking each structure to what it does." },
     ],
   },
 }

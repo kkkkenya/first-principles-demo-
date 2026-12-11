@@ -27,7 +27,7 @@ if (/gregory\.(webp|png|jpe?g)/.test(bundle + fs.readFileSync(path.join(dist, "i
 if (fs.readdirSync(dist).some((f) => /^gregory\./.test(f))) errors.push("dist contains Gregory's photo")
 if (/markers:\s*!0|markers:\s*true/.test(bundle)) errors.push("ScrollTrigger markers left on")
 
-for (const slug of ["maths", "physics", "chemistry", "book"]) {
+for (const slug of ["maths", "physics", "chemistry", "biology", "book"]) {
   const f = path.join(dist, slug, "index.html")
   if (!fs.existsSync(f)) errors.push(`missing subject page: ${slug}/index.html`)
   else if (!fs.readFileSync(f, "utf8").includes("../assets/")) errors.push(`${slug}/index.html does not load ../assets/`)

@@ -49,6 +49,10 @@ export function How() {
             ))}
           </ol>
         </div>
+        <p className="goal rv">
+          <svg className="flag" viewBox="0 0 40 48" aria-hidden="true"><line x1="6" y1="4" x2="6" y2="46" stroke="#2b2340" strokeWidth="4" strokeLinecap="round" /><path className="an flap" d="M8 6 H34 L27 15 L34 24 H8Z" fill={maths.shade} /></svg>
+          <span><b>{how.goalLabel}</b> {how.goal}</span>
+        </p>
       </div>
     </section>
   )
@@ -84,30 +88,59 @@ export function Programmes() {
   )
 }
 
+/** One tutor at a time: the card pops up with their full note, then hands over to the next. */
 export function Team() {
+  const [cur, setCur] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const root = useRef(null)
+  const n = about.team.length
+  useEffect(() => {
+    if (paused || matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    let seen = false, id
+    const io = new IntersectionObserver(([e]) => {
+      seen = e.isIntersecting
+      clearInterval(id)
+      if (seen) id = setInterval(() => setCur((c) => (c + 1) % n), 6500)
+    }, { threshold: 0.4 })
+    io.observe(root.current)
+    return () => { io.disconnect(); clearInterval(id) }
+  }, [paused, n])
   return (
-    <section id="about" className="sec" style={tone(chemistry)} aria-labelledby="about-h">
+    <section id="about" ref={root} className="sec" style={tone(chemistry)} aria-labelledby="about-h">
       <Deco name="atom" shade={chemistry.shade} style={{ right: "5%", top: "14%", width: 130 }} />
       <div className="wrap">
         <p className="kick rv">{about.kicker}</p>
         <h2 id="about-h" className="rv split"><Words text={about.heading} /></h2>
-        {/* Tutors arrive one at a time, each with a short note beside the circle. */}
-        <ol className="team">
-          {about.team.map((t, i) => (
-            <li key={i} className={`tutor rv${t.placeholder ? " ph" : ""}`} style={{ "--i": i }}>
-              <span className="avwrap" aria-hidden="true">
-                <svg className="av-ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" /></svg>
-                <span className="av"><span className="av-letter">{t.placeholder ? "?" : t.name[0]}</span></span>
-              </span>
-              <div className="tutor-note">
-                <h3>{t.name}</h3>
-                <p className="tutor-subj">{t.subjects}</p>
-                <p className="tutor-bio">{t.bio}</p>
-                <small>{t.detail}</small>
-              </div>
-            </li>
-          ))}
-        </ol>
+        <div className="tutors rv" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)}>
+          <div className="tutor-pick" role="tablist" aria-label="Tutors">
+            {about.team.map((p, i) => (
+              <button key={i} type="button" role="tab" id={`tutor-tab-${i}`} aria-selected={i === cur} aria-controls={`tutor-card-${i}`}
+                className={`${i === cur ? "here" : ""}${p.placeholder ? " ph" : ""}`} onClick={() => { setCur(i); setPaused(true) }}>
+                <span className="mini" aria-hidden="true">{p.placeholder ? "?" : p.name[0]}</span>
+                <span className="pick-name">{p.placeholder ? `Tutor ${i + 1}` : p.name}</span>
+                {i === cur && !paused && <i className="pick-bar" key={cur} aria-hidden="true" />}
+              </button>
+            ))}
+          </div>
+          {/* All cards share one grid cell, so the section keeps the tallest card's height and never jumps. */}
+          <div className="tutor-stack">
+            {about.team.map((t, i) => (
+              <article key={i} id={`tutor-card-${i}`} role="tabpanel" aria-labelledby={`tutor-tab-${i}`} aria-hidden={i !== cur}
+                className={`tutor-card${i === cur ? " on" : ""}${t.placeholder ? " ph" : ""}`}>
+                <span className="avwrap" aria-hidden="true">
+                  <svg className="av-ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" /></svg>
+                  <span className="av"><span className="av-letter">{t.placeholder ? "?" : t.name[0]}</span></span>
+                </span>
+                <div className="tutor-note">
+                  <h3>{t.name}</h3>
+                  <p className="tutor-subj">{t.subjects}</p>
+                  <p className="tutor-bio">{t.bio}</p>
+                  <small>{t.detail}</small>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   )

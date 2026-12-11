@@ -5,7 +5,7 @@ import os from "node:os"
 import path from "node:path"
 import { preview } from "vite"
 import { chromium } from "playwright-core"
-import { hero, messages, subjectPages, diagnostic } from "../src/content.js"
+import { hero, messages, subjectPages, subjects, diagnostic } from "../src/content.js"
 
 // Any installed Playwright Chromium will do: newest full browser first, then the headless shell.
 function findChromium() {
@@ -100,18 +100,28 @@ async function screens(page) {
   // The first click pauses autoplay (and may land mid-transition); the second is measured.
   await page.getByRole("button", { name: "Next subject" }).click()
   await wait(1400)
-  const before = await page.$eval('[role="tab"][aria-selected="true"]', (t) => t.textContent)
+  const before = await page.$eval('.hero [role="tab"][aria-selected="true"]', (t) => t.textContent)
   await page.getByRole("button", { name: "Next subject" }).click()
   await wait(1400)
-  const after = await page.$eval('[role="tab"][aria-selected="true"]', (t) => t.textContent)
-  const order = ["Maths", "Physics", "Chemistry"]
-  if (after !== order[(order.indexOf(before) + 1) % 3]) fail(`desktop: Next went from ${before} to ${after}`)
+  const after = await page.$eval('.hero [role="tab"][aria-selected="true"]', (t) => t.textContent)
+  const order = subjects.map((x) => x.name)
+  if (after !== order[(order.indexOf(before) + 1) % order.length]) fail(`desktop: Next went from ${before} to ${after}`)
   const shown = await page.$$eval(".slide.cur", (s) => s.map((x) => x.getAttribute("aria-label")))
   if (shown.length !== 1 || shown[0] !== after) fail(`desktop: visible slide ${shown} does not match tab ${after}`)
   for (const id of ["how", "programmes", "about", "questions"])
     if (!(await page.$(`#${id}`))) fail(`desktop: nav target #${id} missing`)
   const progs = await page.$$eval("#programmes .cards > li", (r) => r.length)
   // Narrow laptops and tablets squeeze the three cards most, so check those widths too.
+  {
+    const shown = () => page.$$eval(".tutor-card", (cs) => cs.filter((c) => getComputedStyle(c).visibility === "visible").map((c) => c.querySelector("h3").textContent))
+    const first = await shown()
+    if (first.length !== 1) fail(`desktop: ${first.length} tutor cards visible at once (should be 1)`)
+    await page.locator(".tutor-pick button").nth(1).click()
+    await wait(900)
+    const second = await page.$$eval(".tutor-card", (cs) => cs.findIndex((c) => getComputedStyle(c).visibility === "visible"))
+    if (second !== 1) fail(`desktop: clicking the second tutor showed card ${second}`)
+    if (!(await page.$(".goal"))) fail("desktop: the four steps have no end goal")
+  }
   for (const w of [860, 960, 1060, 1280]) {
     await page.setViewportSize({ width: w, height: 800 })
     await wait(150)
@@ -236,6 +246,21 @@ for (const [name, sp] of Object.entries(subjectPages)) {
       const hidden = await page.$$eval(".rv, .chip, .pop", (els) => els.filter((e) => Number(getComputedStyle(e).opacity) < 0.95 || getComputedStyle(e).transform === "matrix(0, 0, 0, 0, 0, 0)").length)
       if (hidden) fail(`${label}: ${hidden} elements never revealed after scrolling`)
     }
+    if (tag === "desktop") {
+      // Bubbles in a flask or tube must only ever rise (their scale once pulled them down).
+      const sinking = await page.$$eval(".bub", (bs) => bs.filter((b) => {
+        const an = b.getAnimations()[0]
+        if (!an) return false
+        const { duration: d, delay } = an.effect.getTiming() // delays are negative offsets
+        an.pause(); an.currentTime = d * 0.2 + delay
+        const y1 = b.getBoundingClientRect().top
+        an.currentTime = d * 0.95 + delay
+        const y2 = b.getBoundingClientRect().top
+        an.play()
+        return y2 >= y1
+      }).length)
+      if (sinking) fail(`${label}: ${sinking} bubbles move down instead of up`)
+    }
     if (shots) await page.screenshot({ path: path.join(shots, `${sp.slug}-${tag}.png`), fullPage: true })
     await ctx.close()
   }
@@ -256,7 +281,7 @@ for (const [tag, opts] of [["desktop", { viewport: { width: 1280, height: 800 } 
     const text = decodeURIComponent(new URL(h).searchParams.get("text") || "")
     if (!known.has(text)) fail(`${label}: WhatsApp link with unknown message: ${text.slice(0, 40)}`)
   }
-  if ((await page.$$eval(".subject-tiles a", (a) => a.length)) !== 3) fail(`${label}: subject tiles missing`)
+  if ((await page.$$eval(".subject-tiles a", (a) => a.length)) !== subjects.length) fail(`${label}: subject tiles missing`)
   if (tag === "phone") {
     for (const lib of ["lenis", "gsap", "Magnet"]) if (requests.some((r) => r.includes(lib))) fail(`${label}: downloaded ${lib}`)
     const clipped = await page.$$eval(".page *", (els) =>
